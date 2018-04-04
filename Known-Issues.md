@@ -2,7 +2,7 @@ You can see a list of known issues below.   If you find an issue that is not on 
 
 ***
 
-### SDK Installer Errors
+### Apache Flex SDK Installer Errors
 
 #### Error #2032
 
