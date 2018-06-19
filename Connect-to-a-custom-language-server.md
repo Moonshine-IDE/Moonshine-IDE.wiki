@@ -1,0 +1,62 @@
+## Connecting with native process standard I/O
+
+``` actionscript
+private var _languageClient:LanguageClient;
+private var _nativeProcess:NativeProcess;
+```
+
+``` actionscript
+_languageClient = new LanguageClient(LANGUAGE_ID, _project, _dispatcher,
+	_nativeProcess.standardOutput, _nativeProcess, ProgressEvent.STANDARD_OUTPUT_DATA, _nativeProcess.standardInput);
+_languageClient.addEventListener(Event.CLOSE, languageClient_closeHandler);
+```
+
+``` actionscript
+private function languageClient_closeHandler(event:Event):void
+{
+	_languageClient = null;
+}
+```
+
+## Connecting with a Socket
+
+Store server and client sockets.
+
+``` actionscript
+private var _serverSocket:ServerSocket;
+private var _clientSocket:Socket;
+```
+
+Start a server socket.
+
+``` actionscript
+_serverSocket = new ServerSocket();
+_serverSocket.bind(port);
+_serverSocket.addEventListener(Event.CONNECT, serverSocket_connectHandler);
+_serverSocket.listen();
+```
+
+When connected, listen for event and create a `LanguageClient`.
+
+``` actionscript
+private function serverSocket_connectHandler(event:ServerSocketConnectEvent):void
+{
+	_clientSocket = event.socket;
+	_clientSocket.addEventListener(IOErrorEvent.IO_ERROR, clientSocket_ioErrorHandler);
+	_clientSocket.addEventListener(SecurityErrorEvent.SECURITY_ERROR, clientSocket_securityErrorHandler);
+        _clientSocket.addEventListener(Event.CLOSE, clientSocket_closeHandler);
+
+	_languageClient = new LanguageClient(LANGUAGE_ID, _project, _dispatcher,
+		_clientSocket, _clientSocket, ProgressEvent.SOCKET_DATA, _clientSocket, flushSocket);
+	_languageClient.addEventListener(Event.CLOSE, languageClient_closeHandler);
+}
+```
+
+Ensure that the socket is flushed when data is written by `LanguageClient`.
+
+``` actionscript
+private function flushSocket():void
+{
+	_clientSocket.flush();
+}
+```
