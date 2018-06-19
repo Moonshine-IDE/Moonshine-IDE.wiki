@@ -1,15 +1,21 @@
 ## Connecting with native process standard I/O
 
+Store `NativeProcess` and `LanguageClient`.
+
 ``` actionscript
 private var _languageClient:LanguageClient;
 private var _nativeProcess:NativeProcess;
 ```
+
+Create a `LanguageClient` using the `standardOutput` and `standardInput` from the `NativeProcess`.
 
 ``` actionscript
 _languageClient = new LanguageClient(LANGUAGE_ID, _project, _dispatcher,
 	_nativeProcess.standardOutput, _nativeProcess, ProgressEvent.STANDARD_OUTPUT_DATA, _nativeProcess.standardInput);
 _languageClient.addEventListener(Event.CLOSE, languageClient_closeHandler);
 ```
+
+Cleanup the `LanguageClient` when it stops.
 
 ``` actionscript
 private function languageClient_closeHandler(event:Event):void
@@ -58,5 +64,14 @@ Ensure that the socket is flushed when data is written by `LanguageClient`.
 private function flushSocket():void
 {
 	_clientSocket.flush();
+}
+```
+
+Cleanup the `LanguageClient` when it stops.
+
+``` actionscript
+private function languageClient_closeHandler(event:Event):void
+{
+	_languageClient = null;
 }
 ```
