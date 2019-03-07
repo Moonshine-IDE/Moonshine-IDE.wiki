@@ -10,8 +10,12 @@ private var _nativeProcess:NativeProcess;
 Create a `LanguageClient` using the `standardOutput` and `standardInput` from the `NativeProcess`.
 
 ``` actionscript
-_languageClient = new LanguageClient(LANGUAGE_ID, _project, _dispatcher,
-	_nativeProcess.standardOutput, _nativeProcess, ProgressEvent.STANDARD_OUTPUT_DATA, _nativeProcess.standardInput);
+var languageID:String = "java"; //an ID for the new language
+var project:JavaProjectVO;      //needs a subclass of ProjectVO
+var debugMode:Boolean = false;  //set to true to see all protocol messages
+var initOptions:Object = {};    //the language server may require some custom values
+_languageClient = new LanguageClient(languageID, projectVO, debugMode, initOptions,
+	_dispatcher, _nativeProcess.standardOutput, _nativeProcess, ProgressEvent.STANDARD_OUTPUT_DATA, _nativeProcess.standardInput);
 _languageClient.addEventListener(Event.CLOSE, languageClient_closeHandler);
 ```
 
@@ -20,6 +24,7 @@ Cleanup the `LanguageClient` when it stops.
 ``` actionscript
 private function languageClient_closeHandler(event:Event):void
 {
+	_languageClient.removeEventListener(Event.CLOSE, languageClient_closeHandler);
 	_languageClient = null;
 }
 ```
@@ -52,8 +57,12 @@ private function serverSocket_connectHandler(event:ServerSocketConnectEvent):voi
 	_clientSocket.addEventListener(SecurityErrorEvent.SECURITY_ERROR, clientSocket_securityErrorHandler);
         _clientSocket.addEventListener(Event.CLOSE, clientSocket_closeHandler);
 
-	_languageClient = new LanguageClient(LANGUAGE_ID, _project, _dispatcher,
-		_clientSocket, _clientSocket, ProgressEvent.SOCKET_DATA, _clientSocket, flushSocket);
+	var languageID:String = "java"; //an ID for the new language
+	var project:JavaProjectVO;      //a subclass of ProjectVO
+	var debugMode:Boolean = false;  //set to true to see all protocol messages
+	var initOptions:Object = {};    //the language server may require some custom values
+	_languageClient = new LanguageClient(languageID, projectVO, debugMode, initOptions,
+		_dispatcher, _clientSocket, _clientSocket, ProgressEvent.SOCKET_DATA, _clientSocket, flushSocket);
 	_languageClient.addEventListener(Event.CLOSE, languageClient_closeHandler);
 }
 ```
@@ -72,6 +81,7 @@ Cleanup the `LanguageClient` when it stops.
 ``` actionscript
 private function languageClient_closeHandler(event:Event):void
 {
+	_languageClient.removeEventListener(Event.CLOSE, languageClient_closeHandler);
 	_languageClient = null;
 }
 ```
