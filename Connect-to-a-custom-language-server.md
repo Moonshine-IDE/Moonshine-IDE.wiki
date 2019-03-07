@@ -2,7 +2,7 @@ This documentation is intended for contributors to Moonshine IDE. It explains di
 
 ## Connecting with native process standard I/O
 
-Store `NativeProcess` and `LanguageClient`.
+We'll need variable to store a `NativeProcess` and a `LanguageClient`.
 
 ``` actionscript
 private var _languageClient:LanguageClient;
@@ -33,11 +33,13 @@ private function languageClient_closeHandler(event:Event):void
 
 ## Connecting with a Socket
 
-Store server and client sockets.
+
+We'll need variable to store the server and client sockets, and the language client.
 
 ``` actionscript
 private var _serverSocket:ServerSocket;
 private var _clientSocket:Socket;
+private var _languageClient:LanguageClient;
 ```
 
 Start a server socket.
