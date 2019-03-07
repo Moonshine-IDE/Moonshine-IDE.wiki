@@ -12,10 +12,10 @@ private var _languageClient:LanguageClient;
 Create a `LanguageClient` using the `standardOutput` and `standardInput` from the `NativeProcess`.
 
 ``` actionscript
-var languageID:String = "java"; //an ID for the new language
-var project:JavaProjectVO;      //needs a subclass of ProjectVO
-var debugMode:Boolean = false;  //set to true to see all protocol messages
-var initOptions:Object = {};    //the language server may require some custom values
+var languageID:String = "java"; // an ID for the new language
+var project:JavaProjectVO;      // needs a subclass of ProjectVO
+var debugMode:Boolean = false;  // set to true to see all protocol messages
+var initOptions:Object = {};    // the language server may require some custom values
 _languageClient = new LanguageClient(
 	languageID,
 	projectVO,
@@ -69,10 +69,10 @@ private function serverSocket_connectHandler(event:ServerSocketConnectEvent):voi
 	_clientSocket.addEventListener(SecurityErrorEvent.SECURITY_ERROR, clientSocket_securityErrorHandler);
         _clientSocket.addEventListener(Event.CLOSE, clientSocket_closeHandler);
 
-	var languageID:String = "java"; //an ID for the new language
-	var project:JavaProjectVO;      //a subclass of ProjectVO
-	var debugMode:Boolean = false;  //set to true to see all protocol messages
-	var initOptions:Object = {};    //the language server may require some custom values
+	var languageID:String = "java"; // an ID for the new language
+	var project:JavaProjectVO;      // a subclass of ProjectVO
+	var debugMode:Boolean = false;  // set to true to see all protocol messages
+	var initOptions:Object = {};    // the language server may require some custom values
 	_languageClient = new LanguageClient(
 		languageID,
 		projectVO,
