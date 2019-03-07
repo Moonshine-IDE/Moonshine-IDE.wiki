@@ -2,11 +2,11 @@ This documentation is intended for contributors to Moonshine IDE. It explains di
 
 ## Connecting with native process standard I/O
 
-We'll need variable to store a `NativeProcess` and a `LanguageClient`.
+We'll need variable to store the native process and the language client.
 
 ``` actionscript
-private var _languageClient:LanguageClient;
 private var _nativeProcess:NativeProcess;
+private var _languageClient:LanguageClient;
 ```
 
 Create a `LanguageClient` using the `standardOutput` and `standardInput` from the `NativeProcess`.
