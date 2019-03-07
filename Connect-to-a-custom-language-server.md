@@ -16,8 +16,16 @@ var languageID:String = "java"; //an ID for the new language
 var project:JavaProjectVO;      //needs a subclass of ProjectVO
 var debugMode:Boolean = false;  //set to true to see all protocol messages
 var initOptions:Object = {};    //the language server may require some custom values
-_languageClient = new LanguageClient(languageID, projectVO, debugMode, initOptions,
-	GlobalEventDispatcher.getInstance(), _nativeProcess.standardOutput, _nativeProcess, ProgressEvent.STANDARD_OUTPUT_DATA, _nativeProcess.standardInput);
+_languageClient = new LanguageClient(
+	languageID,
+	projectVO,
+	debugMode,
+	initOptions,
+	GlobalEventDispatcher.getInstance(),
+	_nativeProcess.standardOutput,
+	_nativeProcess,
+	ProgressEvent.STANDARD_OUTPUT_DATA,
+	_nativeProcess.standardInput);
 _languageClient.addEventListener(Event.CLOSE, languageClient_closeHandler);
 ```
 
@@ -65,8 +73,17 @@ private function serverSocket_connectHandler(event:ServerSocketConnectEvent):voi
 	var project:JavaProjectVO;      //a subclass of ProjectVO
 	var debugMode:Boolean = false;  //set to true to see all protocol messages
 	var initOptions:Object = {};    //the language server may require some custom values
-	_languageClient = new LanguageClient(languageID, projectVO, debugMode, initOptions,
-		GlobalEventDispatcher.getInstance(), _clientSocket, _clientSocket, ProgressEvent.SOCKET_DATA, _clientSocket, flushSocket);
+	_languageClient = new LanguageClient(
+		languageID,
+		projectVO,
+		debugMode,
+		initOptions,
+		GlobalEventDispatcher.getInstance(),
+		_clientSocket,
+		_clientSocket,
+		ProgressEvent.SOCKET_DATA,
+		_clientSocket,
+		flushSocket);
 	_languageClient.addEventListener(Event.CLOSE, languageClient_closeHandler);
 }
 ```
