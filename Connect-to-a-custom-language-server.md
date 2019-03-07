@@ -1,3 +1,5 @@
+This documentation is intended for contributors to Moonshine IDE. It explains different methods for connecting to a custom language server using the `LanguageClient` class.
+
 ## Connecting with native process standard I/O
 
 Store `NativeProcess` and `LanguageClient`.
