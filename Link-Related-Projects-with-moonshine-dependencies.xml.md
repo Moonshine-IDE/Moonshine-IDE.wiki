@@ -9,7 +9,6 @@ To use this feature, add moonshine-dependencies.xml to your repository root dire
 The structure of moonshine-dependencies.xml looks like this:
 ```
 <?xml version="1.0" encoding="UTF-8"?>
--->
 <root>
     <label>Moonshine-IDE Dependencies</label>
     <description>All other repositories required to build Moonshine-IDE</description>
