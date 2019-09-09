@@ -36,13 +36,13 @@ This documentation is intended for contributors to Moonshine IDE. It explains ho
     * *features*
     * *plugins*
 
-1. Inside the *plugins* folder, look for a file with a name similar to this:
+1. Inside the *plugins* folder, look for a file with a name similar to this (the version number will be different):
 
     *org.eclipse.equinox.launcher_1.5.200.v20180922-1751.jar*
 
 1. Open *ide/MoonshineDESKTOPevolved/src/actionScripts/languageServer/JavaLanguageServerManager.as*.
 
-1. Find the constant named `LANGUAGE_SERVER_JAR_PATH` and update the name of the file:
+1. Find the constant named `LANGUAGE_SERVER_JAR_PATH` and update the name of the file with the new version number:
 
     ``` actionscript
     private static const LANGUAGE_SERVER_JAR_PATH:String = "plugins/org.eclipse.equinox.launcher_1.5.200.v20180922-1751.jar";
