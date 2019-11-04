@@ -47,3 +47,10 @@ This documentation is intended for contributors to Moonshine IDE. It explains ho
     ``` actionscript
     private static const LANGUAGE_SERVER_JAR_PATH:String = "plugins/org.eclipse.equinox.launcher_1.5.200.v20180922-1751.jar";
     ```
+## Groovy
+
+1. Delete *ide/MoonshineSharedCore/src/elements/groovy-language-server/groovy-language-server-all.jar* to remove the old version of the language server.
+
+1. Build [prominic/groovy-language-server](https://github.com/prominic/groovy-language-server) from source, and find the compiled output at *build/libs/groovy-language-server-all.jar*.
+
+1. Copy the *.jar* file into *ide/MoonshineSharedCore/src/elements/groovy-language-server*.
