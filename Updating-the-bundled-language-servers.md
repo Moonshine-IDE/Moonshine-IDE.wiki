@@ -54,3 +54,11 @@ This documentation is intended for contributors to Moonshine IDE. It explains ho
 1. Build [prominic/groovy-language-server](https://github.com/prominic/groovy-language-server) from source, and find the compiled output at *build/libs/groovy-language-server-all.jar*.
 
 1. Copy the *.jar* file into *ide/MoonshineSharedCore/src/elements/groovy-language-server*.
+
+## Haxe
+
+1. Delete the contents of *ide/MoonshineSharedCore/src/elements/haxe-language-server* to remove the old version of the language server.
+
+1. Build [vshaxe/haxe-language-server](https://github.com/vshaxe/haxe-language-server) from source and find the compiled output in the *bin* folder.
+
+1. Copy the *.js* and *.js.map* file into *ide/MoonshineSharedCore/src/elements/haxe-language-server*.
