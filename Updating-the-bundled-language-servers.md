@@ -61,4 +61,4 @@ This documentation is intended for contributors to Moonshine IDE. It explains ho
 
 1. Build [vshaxe/haxe-language-server](https://github.com/vshaxe/haxe-language-server) from source and find the compiled output in the *bin* folder.
 
-1. Copy the *.js* and *.js.map* file into *ide/MoonshineSharedCore/src/elements/haxe-language-server*.
+1. Copy the files into *ide/MoonshineSharedCore/src/elements/haxe-language-server*.
