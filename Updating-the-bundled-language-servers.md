@@ -1,5 +1,10 @@
 This documentation is intended for contributors to Moonshine IDE. It explains how to update the bundled language servers when new versions are released.
 
+* [ActionScript & MXML](#actionscript--mxml)
+* [Groovy](#groovy)
+* [Haxe](#haxe)
+* [Java](#java)
+
 ## ActionScript & MXML
 
 1. Copy *ide/MoonshineSharedCore/src/elements/as3mxml-language-server/bin/moonshine-as3mxml.jar* somewhere temporarily.
@@ -17,6 +22,24 @@ This documentation is intended for contributors to Moonshine IDE. It explains ho
 1. Find the *bin* and *bundled-compiler* folders in the archive, and copy them to *ide/MoonshineSharedCore/src/elements/as3mxml-language-server*.
 
 1. Copy *moonshine-as3mxml.jar* back to its original location.
+
+## Groovy
+
+1. Delete *ide/MoonshineSharedCore/src/elements/groovy-language-server/groovy-language-server-all.jar* to remove the old version of the language server.
+
+1. Build [prominic/groovy-language-server](https://github.com/prominic/groovy-language-server) from source, and find the compiled output at *build/libs/groovy-language-server-all.jar*.
+
+1. Copy the *.jar* file into *ide/MoonshineSharedCore/src/elements/groovy-language-server*.
+
+## Haxe
+
+1. Delete the contents of *ide/MoonshineSharedCore/src/elements/haxe-language-server* to remove the old version of the language server.
+
+1. Build [vshaxe/haxe-language-server](https://github.com/vshaxe/haxe-language-server) from source and find the compiled output in the *bin* folder.
+
+1. Copy the files into *ide/MoonshineSharedCore/src/elements/haxe-language-server*.
+
+
 
 ## Java
 
@@ -47,18 +70,3 @@ This documentation is intended for contributors to Moonshine IDE. It explains ho
     ``` actionscript
     private static const LANGUAGE_SERVER_JAR_PATH:String = "plugins/org.eclipse.equinox.launcher_1.5.200.v20180922-1751.jar";
     ```
-## Groovy
-
-1. Delete *ide/MoonshineSharedCore/src/elements/groovy-language-server/groovy-language-server-all.jar* to remove the old version of the language server.
-
-1. Build [prominic/groovy-language-server](https://github.com/prominic/groovy-language-server) from source, and find the compiled output at *build/libs/groovy-language-server-all.jar*.
-
-1. Copy the *.jar* file into *ide/MoonshineSharedCore/src/elements/groovy-language-server*.
-
-## Haxe
-
-1. Delete the contents of *ide/MoonshineSharedCore/src/elements/haxe-language-server* to remove the old version of the language server.
-
-1. Build [vshaxe/haxe-language-server](https://github.com/vshaxe/haxe-language-server) from source and find the compiled output in the *bin* folder.
-
-1. Copy the files into *ide/MoonshineSharedCore/src/elements/haxe-language-server*.
