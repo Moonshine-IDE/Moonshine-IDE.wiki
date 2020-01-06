@@ -11,4 +11,15 @@ TBD
 
 ## SWF
 
-TBD
+
+1. Delete the contents of *ide/MoonshineSharedCore/src/elements/swf-debug-adapter* to remove the old version of the SWF debugger for Adobe AIR and Flash Player.
+
+1. [Download](https://github.com/BowlerHatLLC/vscode-swf-debug/releases) a new release from Github. You should download a *.vsix* file. This is an extension file for Visual Studio Code.
+
+    * https://github.com/BowlerHatLLC/vscode-swf-debug/releases
+
+1. Rename the file extension from *.vsix* to *.zip*.
+
+1. Extract the archive's contents.
+
+1. Find the *bin* and *bundled-debugger* folders in the archive, and copy them to *ide/MoonshineSharedCore/src/elements/swf-debug-adapter*.
