@@ -7,10 +7,17 @@ Moonshine IDE implements the [debug adapter protocol](https://microsoft.github.i
 
 ## Chrome
 
-TBD
+1. Delete the contents of *ide/MoonshineSharedCore/src/elements/chrome-debug-adapter* to remove the old version of the Google Chrome debugger.
+
+1. [Download](https://github.com/microsoft/vscode-chrome-debug/releases) a new release from Github.
+
+    * https://github.com/microsoft/vscode-chrome-debug/releases
+
+1. Extract the archive's contents and copy them to *ide/MoonshineSharedCore/src/elements/chrome-debug-adapter*.
+
+1. Delete the *.gitignore* file in the *ide/MoonshineSharedCore/src/elements/chrome-debug-adapter* folder.
 
 ## SWF
-
 
 1. Delete the contents of *ide/MoonshineSharedCore/src/elements/swf-debug-adapter* to remove the old version of the SWF debugger for Adobe AIR and Flash Player.
 
