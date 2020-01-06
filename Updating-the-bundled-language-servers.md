@@ -1,4 +1,6 @@
-This documentation is intended for contributors to Moonshine IDE. It explains how to update the bundled language servers when new versions are released.
+> This page is targeted at contributors to [Moonshine IDE](https://moonshine-ide.com/). Most users should go to [Moonshine IDE documentation](https://moonshine-ide.com/docs/moonshine/moonshine_set_sdk.html) instead.
+
+Moonshine IDE implements the [language server protocol](https://microsoft.github.io/language-server-protocol/), which means that it can potentially integrate code intelligence for any language where someone has implemented a _language server_. The instructions below explain how to update Moonshine's bundled third-party language servers.
 
 * [ActionScript & MXML](#actionscript--mxml)
 * [Groovy](#groovy)
