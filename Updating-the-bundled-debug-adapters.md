@@ -17,6 +17,14 @@ Moonshine IDE implements the [debug adapter protocol](https://microsoft.github.i
 
 1. Delete the *.gitignore* file in the *ide/MoonshineSharedCore/src/elements/chrome-debug-adapter* folder.
 
+1. In a terminal, run the following commands in the *ide/MoonshineSharedCore/src/elements/chrome-debug-adapter* folder.
+
+    ```sh
+    npm install
+    npm run build
+    npm prune --production
+    ```
+
 ## SWF
 
 1. Delete the contents of *ide/MoonshineSharedCore/src/elements/swf-debug-adapter* to remove the old version of the SWF debugger for Adobe AIR and Flash Player.
