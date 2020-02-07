@@ -1,7 +1,9 @@
 _The following instructions are valid both for macOS and Windows._
 _Tested on macOS El Capitan, macOS High Sierra, macOS Mojave and Windows 10._
 
-It assumes Moonshine-IDE is already installed and running on system. You also have the Moonshine-IDE source downloaded from its GitHub web-site. Moonshine-IDE can help if you not already:
+This requires running of non-Sandbox (non-App-Store) version of Moonshine-IDE instance on macOS. You can download non-Sandbox Moonshine-IDE from here: https://moonshine-ide.com/download.
+
+You also have the Moonshine-IDE source downloaded from its GitHub web-site. Moonshine-IDE can help if you not already:
 
 #### Download Moonshine-IDE source
 
