@@ -5,7 +5,7 @@ This requires running of non-Sandbox (non-App-Store) version of Moonshine-IDE in
 
 You also have the Moonshine-IDE source downloaded from its GitHub web-site. Moonshine-IDE can help if you not already:
 
-#### Download Moonshine-IDE source
+### Download Moonshine-IDE source
 
 1. Run Moonshine-IDE
 2. It assumes you have Git binary path already configured to `Moonshine -> Settings`
@@ -15,7 +15,7 @@ You also have the Moonshine-IDE source downloaded from its GitHub web-site. Moon
 6. Proceed with the prompted dialog and download the sources to location you want
 7. Once completed Moonshine should prompt with "Select Projects to Open" dialog containing list of projects (those been found in downloaded source directories); Choose one or more to _Open_, or just **ide/MoonshineDESKTOPevolved**
 
-#### Download additional supporting project(s)
+### Download additional supporting project(s)
 
 1. Go to Git -> Manage Repositories
 2. Search for the named "Moonshine-IDE Dependencies (https://github.com/prominic/Moonshine-IDE)"
@@ -25,7 +25,7 @@ You also have the Moonshine-IDE source downloaded from its GitHub web-site. Moon
 6. Have the project downloaded from GitHub to your desired location
 7. You can either choose to open any project or cancel when "Select Projects to Open" prompt appear next
 
-#### Prerequisite before running Moonshine through Moonshine-IDE
+### Prerequisite before running Moonshine through Moonshine-IDE
 
 1. It assumes you have **MoonshineDESKTOPevolved** project already opened in the IDE's sidebar
 2. Right-click on the project's root-node in sidebar, and chose **Settings**
