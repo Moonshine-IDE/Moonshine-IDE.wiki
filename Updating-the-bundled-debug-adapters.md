@@ -23,6 +23,7 @@ Moonshine IDE implements the [debug adapter protocol](https://microsoft.github.i
     npm install
     npm run build
     npm prune --production
+    npm dedupe
     ```
 
 ## SWF
