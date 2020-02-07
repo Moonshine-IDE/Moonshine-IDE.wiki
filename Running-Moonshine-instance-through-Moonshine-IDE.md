@@ -31,8 +31,8 @@ It assumes Moonshine-IDE is already installed and running on system. You also ha
 4. First item **Custom SDK** - you choose to set any particular SDK here or use Moonshine's global set SDK (`Moonshine -> Settings`). Moonshine source currently build with Apache Flex SDK 4.16.1 and AIR 28.0. For more information on setting Moonshine SDKs please refer [here](https://moonshine-ide.com/docs/moonshine/moonshine_set_sdk.html)
 5. In **Additional Compiler Option** fields make the following changes:
 
-`-define+=CONFIG::OSX,true` to `-define+=CONFIG::OSX,false`
-Remove `-external-library-path+=extensions/SSB.ane`
+- `-define+=CONFIG::OSX,true` to `-define+=CONFIG::OSX,false`
+- Remove `-external-library-path+=extensions/SSB.ane`
 
 To support macOS sandbox/restrictions Moonshine-IDE uses separate API to handle file-system, and acts differently by above options set. In case of running Moonshine instance through Moonshine-IDE in sandbox environment, we need to have those special handlers removed (when run) because they can't run in sandbox environment through a sandbox application, which is Moonshine-IDE
 
