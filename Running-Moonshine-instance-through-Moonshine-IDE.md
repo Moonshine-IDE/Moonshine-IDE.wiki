@@ -18,7 +18,7 @@ You also have the Moonshine-IDE source downloaded from its GitHub web-site. Moon
 ### Download additional supporting project(s)
 
 1. Go to Git -> Manage Repositories
-2. Search for the named "Moonshine-IDE Dependencies (https://github.com/prominic/Moonshine-IDE)"
+2. Search for the named "Moonshine-IDE Dependencies (https://github.com/prominic/Moonshine-IDE)" entry
 3. Select the entry and click on **Browse**
 4. This shall open you a list of project references either type of _required_ and _optional_
 5. Click on the dependency named "Dependency: Moonshine-SDK-Installer (https://github.com/prominic/Moonshine-SDK-Installer)", and click on **Clone** button
