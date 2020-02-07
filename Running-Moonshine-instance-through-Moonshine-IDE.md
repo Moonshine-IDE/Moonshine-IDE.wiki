@@ -46,7 +46,7 @@ To support macOS sandbox/restrictions Moonshine-IDE uses separate API to handle 
 11. Having the MoonshineDESKTOPevolved project selected in sidebar, press CMD+Shift+R (on macOS) or Ctrl+Shift+R (on Windows) to open file-search dialog
 12. Type or search for `MoonshineDESKTOP-app.xml`
 13. Once found double-click the file to open in editor
-14. Scroll down to bottom and comment-out this line "<extensions><extensionID>karar.santanu.SecurityScopeBookmark</extensionID></extensions>"
+14. Scroll down to bottom and comment-out this line `<extensions><extensionID>karar.santanu.SecurityScopeBookmark</extensionID></extensions>`
 15. Save the file and we're ready to run
 16. Go to `Project -> Build & Run` from top-down menu
 17. You should see some activities in Moonshine console at bottom and eventually a new Moonshine instance should start
