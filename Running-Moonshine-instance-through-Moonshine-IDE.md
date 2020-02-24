@@ -41,7 +41,7 @@ To support macOS sandbox/restrictions Moonshine-IDE uses separate API to handle 
 6. Go to **Paths**
 7. Make sure all the pre-defined dependency paths are correct by a green tick next to them. If any needs to fix based on your downloaded locations, please do fix
 8. When done click on the "Click to Add" button under **Libraries** head 
-9. In opening file-browse dialog locate the file `Moonshine-IDE/ide/MoonshineDESKTOPevolved/src/libs/AwayBuilderLib.swc` and select to _Open_
+9. In opening file-browse dialog locate the file `Moonshine-IDE/ide/MoonshineDESKTOPevolved/libs/AwayBuilderLib.swc` and select to _Open_
 10. **Save** the settings
 11. Having the MoonshineDESKTOPevolved project selected in sidebar, press CMD+Shift+R (on macOS) or Ctrl+Shift+R (on Windows) to open file-search dialog
 12. Type or search for `MoonshineDESKTOP-app.xml`
