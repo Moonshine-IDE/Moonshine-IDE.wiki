@@ -3,6 +3,7 @@
 Moonshine IDE implements the [debug adapter protocol](https://microsoft.github.io/debug-adapter-protocol/), which means that it can potentially  potentially integrate debugging for any language/runtime where someone has implemented a _debug adapter_. The instructions below explain how to update Moonshine's bundled third-party debug adapters.
 
 - [Chrome](#chrome)
+- [Firefox](#firefox)
 - [SWF](#swf)
 
 ## Chrome
@@ -15,8 +16,6 @@ Moonshine IDE implements the [debug adapter protocol](https://microsoft.github.i
 
 1. Extract the archive's contents and copy them to *ide/MoonshineSharedCore/src/elements/chrome-debug-adapter*.
 
-1. Delete the *.gitignore* file in the *ide/MoonshineSharedCore/src/elements/chrome-debug-adapter* folder.
-
 1. In a terminal, run the following commands in the *ide/MoonshineSharedCore/src/elements/chrome-debug-adapter* folder.
 
     ```sh
@@ -24,8 +23,31 @@ Moonshine IDE implements the [debug adapter protocol](https://microsoft.github.i
     npm run build
     npm prune --production
     npm dedupe
+    rm .gitignore
     rm -r test
     rm -r out/test
+    rm -r testdata
+    ```
+
+## Firefox
+
+1. Delete the contents of *ide/MoonshineSharedCore/src/elements/firefox-debug-adapter* to remove the old version of the Mozilla Firefox debugger.
+
+1. [Download](https://github.com/firefox-devtools/vscode-firefox-debug/releases) a new release from Github.
+
+    * https://github.com/firefox-devtools/vscode-firefox-debug/releases
+
+1. Extract the archive's contents and copy them to *ide/MoonshineSharedCore/src/elements/firefox-debug-adapter*.
+
+1. In a terminal, run the following commands in the *ide/MoonshineSharedCore/src/elements/firefox-debug-adapter* folder.
+
+    ```sh
+    npm install
+    npm run build
+    npm prune --production
+    npm dedupe
+    rm .gitignore
+    rm -r node_modules/.cache
     rm -r testdata
     ```
 
