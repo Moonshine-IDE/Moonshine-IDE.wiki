@@ -4,6 +4,7 @@ Moonshine IDE implements the [debug adapter protocol](https://microsoft.github.i
 
 - [Chrome](#chrome)
 - [Firefox](#firefox)
+- [HXCPP](#hxcpp)
 - [SWF](#swf)
 
 ## Chrome
@@ -49,6 +50,26 @@ Moonshine IDE implements the [debug adapter protocol](https://microsoft.github.i
     rm .gitignore
     rm -r node_modules/.cache
     rm -r testdata
+    ```
+
+## HXCPP
+
+1. Delete the contents of _ide/MoonshineSharedCore/src/elements/hxcpp-debug-adapter_ to remove the old version of the HXCPP debugger.
+
+1. [Download](https://github.com/vshaxe/hxcpp-debugger/releases) a new release from Github. You should download a _.vsix_ file. This is an extension file for Visual Studio Code.
+
+    - https://github.com/vshaxe/hxcpp-debugger/releases
+
+1. Extract the archive's contents and copy them to _ide/MoonshineSharedCore/src/elements/hxcpp-debug-adapter_.
+
+1. In a terminal, run the following commands in the _ide/MoonshineSharedCore/src/elements/hxcpp-debug-adapter_ folder.
+
+    ```sh
+    npm install
+    haxe build.hxml
+    npm prune --production
+    npm dedupe
+    rm .gitignore
     ```
 
 ## SWF
