@@ -4,6 +4,7 @@ Moonshine IDE implements the [debug adapter protocol](https://microsoft.github.i
 
 - [Chrome](#chrome)
 - [Firefox](#firefox)
+- [HashLink](#hashlink)
 - [HXCPP](#hxcpp)
 - [SWF](#swf)
 
@@ -52,11 +53,31 @@ Moonshine IDE implements the [debug adapter protocol](https://microsoft.github.i
     rm -r testdata
     ```
 
+## HashLink
+
+1. Delete the contents of _ide/MoonshineSharedCore/src/elements/hashlink-debug-adapter_ to remove the old version of the HashLink debugger.
+
+1. [Download](https://github.com/vshaxe/hashlink-debugger/releases) a new release from Github.
+
+    - https://github.com/vshaxe/hashlink-debugger/releases
+
+1. Extract the archive's contents and copy them to _ide/MoonshineSharedCore/src/elements/hashlink-debug-adapter_.
+
+1. In a terminal, run the following commands in the _ide/MoonshineSharedCore/src/elements/hashlink-debug-adapter_ folder.
+
+    ```sh
+    npm install
+    haxe build.hxml
+    npm prune --production
+    npm dedupe
+    rm .gitignore
+    ```
+
 ## HXCPP
 
 1. Delete the contents of _ide/MoonshineSharedCore/src/elements/hxcpp-debug-adapter_ to remove the old version of the HXCPP debugger.
 
-1. [Download](https://github.com/vshaxe/hxcpp-debugger/releases) a new release from Github. You should download a _.vsix_ file. This is an extension file for Visual Studio Code.
+1. [Download](https://github.com/vshaxe/hxcpp-debugger/releases) a new release from Github.
 
     - https://github.com/vshaxe/hxcpp-debugger/releases
 
