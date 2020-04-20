@@ -121,3 +121,16 @@ After merging and having conflicts we should end up in MERGING state. When in ME
 After clicking on '*Resolve Conflicts*' a new window should appear:
 
 ![](images/resolve-conflicts-window.png)
+
+### How to find conflict files?
+
+| Status | Conflict | Resolve Dropdown Menu |
+| --- | --- | --- |
+| UU | Both modified | <ul><li>Open in Moonshine IDE</li><li>Open in default editor</li></ul> |
+| AA | Both added | <ul><li>Open in Moonshine IDE</li><li>Open in default editor</li></ul> |
+| DU | Deleted by us, modified by them | <ul><li>Delete</li><li>Keep theirs</li></ul> |
+| UD | Modified by us, deleted by them | <ul><li>Keep ours</li><li>Delete</li></ul> |
+| DD | Both deleted* | Delete (but make user to select this option) |
+| AU | Added by us* | <ul><li>Keep ours</li><li>Delete</li></ul> |
+| UA | Added by them* | <ul><li>Delete</li><li>Keep theirs</li></ul> |
+
