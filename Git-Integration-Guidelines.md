@@ -134,3 +134,8 @@ After clicking on '*Resolve Conflicts*' a new window should appear:
 | AU | Added by us* | <ul><li>Keep ours</li><li>Delete</li></ul> |
 | UA | Added by them* | <ul><li>Delete</li><li>Keep theirs</li></ul> |
 
+*How to get statuses DD, AU and UA? Imagine you have a file named “OldFile.txt”. On one branch you rename OldFile.txt -> NewFileA.txt, on the other branch you rename OldFile.txt -> NewFileB.txt. After merge you should get:
+- DD -- OldFile.txt
+- AU -- NewFileA.txt
+- UA -- NewFileB.txt
+
