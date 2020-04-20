@@ -9,6 +9,6 @@ Right now Moonshine IDE supports only repositories cloned from the remote locati
 
 Based on the result of this command we should enable or disable parts of git menu:
 
-|False|True|
-|-----|----|
-|img1 |img2|
+| False | True |
+| --- | --- |
+| ![](\images\git-menu-no-repo.png) | ![](\images\git-menu-local-repo.png) |
