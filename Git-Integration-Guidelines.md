@@ -28,3 +28,16 @@ To detect whether the repository is local only or connected with a remote I sugg
 ### Managing Repositories
 
 ![](images/manage-repositories-window.png)
+
+For managing repositories I suggest using *Path* as well as *Remote*.
+
+Remote address should be obtained using the command:
+
+`git remote -v`
+
+It should be displayed only when:
+- There is only one remote
+- *Fetch Url* is the same as *Push Url*
+- Both use https:// (instead of ssh://)
+
+Otherwise remote should be blank. We may also want to show some kind of error.
