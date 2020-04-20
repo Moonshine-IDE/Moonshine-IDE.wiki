@@ -12,3 +12,14 @@ Based on the result of this command we should enable or disable parts of git men
 | False | True |
 | --- | --- |
 | ![](images/git-menu-no-repo.png) | ![](images/git-menu-local-repo.png) |
+
+
+### Detecting Remote Repository
+
+To detect whether the repository is local only or connected with a remote I suggest using:
+
+`git remote`
+
+| Local Repo | Remote Repo |
+| --- | --- |
+| ![](images/git-menu-local-repo.png) | ![](images/git-menu-remote-repo.png) |
