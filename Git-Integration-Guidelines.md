@@ -102,3 +102,18 @@ I recommend sticking to the same file states as in the *Commit Window*:
 | MODIFIED | `git checkout HEAD -- file` |
 | DELETED | `git checkout HEAD -- file` |
 
+The confirmation button should be renamed from '*Revert Selected*' to '*Restore Selected*'
+
+## Working with branches
+
+Right now Moonshine IDE shows only remote branches. I recommend showing all branches.
+
+I will add this section later.
+
+
+## Conflicts
+
+### Resolving Merge Conflicts
+After merging and having conflicts we should end up in MERGING state. When in MERGING state Git menu should look like this:
+
+![](images/git-menu-merging.png)
