@@ -11,4 +11,4 @@ Based on the result of this command we should enable or disable parts of git men
 
 | False | True |
 | --- | --- |
-| ![](\images\git-menu-no-repo.png) | ![](\images\git-menu-local-repo.png) |
+| ![](../images/git-menu-no-repo.png) | ![](../images/git-menu-local-repo.png) |
