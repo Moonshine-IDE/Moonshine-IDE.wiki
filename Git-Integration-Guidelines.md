@@ -149,15 +149,15 @@ When dealing with A. we can turn the conflict marker from [N] to [Y] as soon as 
 When dealing with B. we can use a regex:
 `<<<<<<<|=======|>>>>>>>`
 To decide when to turn [N] to [Y].
-The user needs to manually click the Refresh button to see this change.
+The user needs to manually click the '*Refresh button*' to see this change.
 
 Continue Merge scenario:
-1. When all type A. conflicts are resolved we enable ‘Continue Merge’ button
-1. When user clicks ‘Continue Merge’ button
+1. When all type A. conflicts are resolved we enable '*Continue Merge*' button
+1. When user clicks '*Continue Merge*' button
 1. If there are any type B. conflicts user is asked if he wants to proceed 
 (it is very easy to mistake any legit ======= for conflict)
-1. We build pathspec for all delete files and run `git clean -f  -- pathspec`
-1. We build pathspec for all conflict files and run `git add -- pathspec`
+1. We build pathspec1 for all marked to deletion files and run `git clean -f  -- pathspec1`
+1. We build pathspec2 for all conflict files and run `git add -- pathspec2`
 1. We run `git merge --continue`
 
 
