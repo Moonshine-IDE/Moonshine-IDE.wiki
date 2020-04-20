@@ -1,5 +1,23 @@
 # Git Integration Guidelines
 
+- [Git Integration Guidelines](#git-integration-guidelines)
+  * [Repositories](#repositories)
+    + [Detecting repository](#detecting-repository)
+    + [Detecting Remote Repository](#detecting-remote-repository)
+    + [Managing Repositories](#managing-repositories)
+    + [Detecting state of a repository](#detecting-state-of-a-repository)
+      - [Detecting REBASING state:](#detecting-rebasing-state-)
+      - [Detecting MERGING state:](#detecting-merging-state-)
+  * [Commiting](#commiting)
+  * [Restoring files](#restoring-files)
+  * [Working with branches](#working-with-branches)
+  * [Conflicts](#conflicts)
+    + [Resolving Merge Conflicts](#resolving-merge-conflicts)
+    + [How to find conflict files?](#how-to-find-conflict-files-)
+    + [Conflict types](#conflict-types)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
 ## Repositories
 
 ### Detecting repository
