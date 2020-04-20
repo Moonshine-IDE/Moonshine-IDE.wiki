@@ -11,3 +11,4 @@
 - [Link Related Projects with moonshine dependencies.xml](Link-Related-Projects-with-moonshine-dependencies.xml)
 
 ## Discussion
+- [Git Integration Guidelines](Git-Integration-Guidelines)
