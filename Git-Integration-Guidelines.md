@@ -83,3 +83,22 @@ When user clicks commit button we should:
 1. Run `git commit -- pathspec2`
 
 
+## Restoring files
+
+At the moment this menu item is named '*Status*'.
+We should consider if we want to include in the future more status information:
+- Current branch name
+- Is in detached head mode
+- Is branch in sync with remote
+- In in MERGING|REBASING state
+
+If not, maybe we should rename this item to '*Restore Files*' because at the moment it’s all that it does.
+
+I recommend sticking to the same file states as in the *Commit Window*:
+
+| State | How to restore? |
+| --- | --- |
+| ADDED (untracked) | `git clean -f -- file`
+| MODIFIED | `git checkout HEAD -- file`
+| DELETED | `git checkout HEAD -- file`
+
