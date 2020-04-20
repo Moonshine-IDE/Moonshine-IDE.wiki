@@ -97,7 +97,7 @@ If not, maybe we should rename this item to '*Restore Files*' because at the mom
 I recommend sticking to the same file states as in the *Commit Window*:
 
 | State | How to restore? |
-| --- | --- |
+|---|---|
 | ADDED (untracked) | `git clean -f -- file` |
 | MODIFIED | `git checkout HEAD -- file` |
 | DELETED | `git checkout HEAD -- file` |
