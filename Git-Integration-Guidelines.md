@@ -67,3 +67,19 @@ Although we’re not letting the users rebase directly from our UI it would be b
 | ![](images/git-menu-remote-repo.png) | ![](images/git-menu-rebasing.png) | ![](images/git-menu-merging.png) |
 
 
+## Commiting
+
+I recommend sticking to the strategy of ignoring the staging area (at least for now). When doing so, there are only three states a file can be in a commit window:
+- Untracked - we can display it as ADDED and mark with green letter A
+- Modified - we can display it as MODIFIED and mark with yellow letter M
+- Deleted - we can display it as DELETED and mark with red letter D
+
+I think we should preselect all files, including untracked files.
+
+When user clicks commit button we should:
+1. Build a pathspec1 of all *untracked && selected* files
+1. Build a pathspec2 of all *selected* files
+1. Run `git add -- pathspec1`
+1. Run `git commit -- pathspec2`
+
+
