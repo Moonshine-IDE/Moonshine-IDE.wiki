@@ -41,3 +41,25 @@ It should be displayed only when:
 - Both use https:// (instead of ssh://)
 
 Otherwise remote should be blank. We may also want to show some kind of error.
+
+
+### Detecting state of a repository
+As far as I know Git repository can be in the following states:
+- Normal
+- MERGING
+- REBASING
+- BISECTING
+
+BISECTING is not very interesting and it shouldn’t interfere with other commands so I hope we can ignore it.
+
+MERGING is important from our perspective. During merging we should block most of the UI and leave only the possibility to resolve merge conflicts.
+
+Although we’re not letting the users rebase directly from our UI it would be beneficial to detect REBASING state and also block most of Git UI.
+
+#### Detecting REBASING state:
+`(test -d "$(git rev-parse --git-path rebase-merge)" || test -d "$(git rev-parse --git-path rebase-apply)") && echo REBASING`
+
+#### Detecting MERGING state:
+`(test -f "$(git rev-parse --git-path MERGE_HEAD)") && echo MERGING`
+
+
