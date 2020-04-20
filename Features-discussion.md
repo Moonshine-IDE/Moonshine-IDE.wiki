@@ -1,1 +1,0 @@
-This page contains list of longer articles/discussion related to potential upcoming improvements/features in Moonshine IDE.
