@@ -117,3 +117,7 @@ I will add this section later.
 After merging and having conflicts we should end up in MERGING state. When in MERGING state Git menu should look like this:
 
 ![](images/git-menu-merging.png)
+
+After clicking on '*Resolve Conflicts*' a new window should appear:
+
+![](images/resolve-conflicts-window.png)
