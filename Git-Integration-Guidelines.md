@@ -130,7 +130,7 @@ After clicking on '*Resolve Conflicts*' a new window should appear:
 | AA | Both added | <ul><li>Open in Moonshine IDE</li><li>Open in default editor</li></ul> |
 | DU | Deleted by us, modified by them | <ul><li>Delete</li><li>Keep theirs</li></ul> |
 | UD | Modified by us, deleted by them | <ul><li>Keep ours</li><li>Delete</li></ul> |
-| DD | Both deleted* | Delete (but make user to select this option) |
+| DD | Both deleted* | <ul><li>Delete (but make user to select this option)</li></ul> |
 | AU | Added by us* | <ul><li>Keep ours</li><li>Delete</li></ul> |
 | UA | Added by them* | <ul><li>Delete</li><li>Keep theirs</li></ul> |
 
