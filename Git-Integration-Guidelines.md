@@ -62,4 +62,8 @@ Although we’re not letting the users rebase directly from our UI it would be b
 #### Detecting MERGING state:
 `(test -f "$(git rev-parse --git-path MERGE_HEAD)") && echo MERGING`
 
+| Normal | REBASING | MERGING |
+| --- | --- | --- |
+| ![](images/git-menu-remote-repo.png) | ![](images/git-menu-rebasing.png) | ![](images/git-menu-merging.png) |
+
 
