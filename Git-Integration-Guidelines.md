@@ -13,7 +13,7 @@
   * [Working with branches](#working-with-branches)
   * [Conflicts](#conflicts)
     + [Resolving Merge Conflicts](#resolving-merge-conflicts)
-    + [How to find conflict files?](#how-to-find-conflict-files-)
+    + [How to find conflict files?](#how-to-find-conflict-files)
     + [Conflict types](#conflict-types)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
@@ -140,7 +140,7 @@ After clicking on '*Resolve Conflicts*' a new window should appear:
 
 ![](images/resolve-conflicts-window.png)
 
-### How to find conflict files?
+### How to find conflict files
 
 | Status | Conflict | Resolve Dropdown Menu |
 | --- | --- | --- |
