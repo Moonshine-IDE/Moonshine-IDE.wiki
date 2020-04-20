@@ -23,3 +23,7 @@ To detect whether the repository is local only or connected with a remote I sugg
 | Local Repo | Remote Repo |
 | --- | --- |
 | ![](images/git-menu-local-repo.png) | ![](images/git-menu-remote-repo.png) |
+
+
+### Managing Repositories
+
