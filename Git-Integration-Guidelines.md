@@ -139,3 +139,25 @@ After clicking on '*Resolve Conflicts*' a new window should appear:
 - AU -- NewFileA.txt
 - UA -- NewFileB.txt
 
+### Conflict types
+As you can see there are two major conflict types:
+- A. Deciding whether the file should be kept or deleted
+- B. Deciding on the content of the file
+
+When dealing with A. we can turn the conflict marker from [N] to [Y] as soon as the user chooses to keep or delete the file.
+
+When dealing with B. we can use a regex:
+`<<<<<<<|=======|>>>>>>>`
+To decide when to turn [N] to [Y].
+The user needs to manually click the Refresh button to see this change.
+
+Continue Merge scenario:
+1. When all type A. conflicts are resolved we enable ‘Continue Merge’ button
+1. When user clicks ‘Continue Merge’ button
+1. If there are any type B. conflicts user is asked if he wants to proceed 
+(it is very easy to mistake any legit ======= for conflict)
+1. We build pathspec for all delete files and run `git clean -f  -- pathspec`
+1. We build pathspec for all conflict files and run `git add -- pathspec`
+1. We run `git merge --continue`
+
+
