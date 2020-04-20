@@ -27,3 +27,4 @@ To detect whether the repository is local only or connected with a remote I sugg
 
 ### Managing Repositories
 
+![](images/manage-repositories-window.png)
