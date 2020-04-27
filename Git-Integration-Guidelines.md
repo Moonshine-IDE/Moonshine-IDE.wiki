@@ -114,11 +114,26 @@ If not, maybe we should rename this item to '*Restore Files*' because at the mom
 
 I recommend sticking to the same file states as in the *Commit Window*:
 
-| State | How to restore? |
-|---|---|
-| ADDED (untracked) | `git clean -f -- file` |
-| MODIFIED | `git checkout HEAD -- file` |
-| DELETED | `git checkout HEAD -- file` |
+| Git Status | Possible to get? | Moonshine Status | Revert Command |
+| --- | --- | --- | --- |
+| ?? | from Moonshine | ADDED | |
+| !! | .gitignore | - | |
+| -- | unchanged | - | |
+| -A | impossible | - | |
+| -M | from Moonshine | MODIFIED | |
+| -D | from Moonshine | DELETED | |
+| A- | from console | ADDED | |
+| AA | conflict only | - | |
+| AM | from console | ADDED | |
+| AD | from console | ADDED | |
+| M- | from console | MODIFIED | |
+| MA | impossible | - | |
+| MM | from console | MODIFIED | |
+| MD | from console | MODIFIED | |
+| D- | impossible | - | |
+| DA | impossible | - | |
+| DM | impossible | - | |
+| DD | conflict only | - | |
 
 The confirmation button should be renamed from '*Revert Selected*' to '*Restore Selected*'
 
