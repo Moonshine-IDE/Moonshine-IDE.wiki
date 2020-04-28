@@ -130,7 +130,7 @@ I recommend sticking to the same file states as in the *Commit Window*:
 | MA | impossible | - | |
 | MM | from console | MODIFIED | |
 | MD | from console | MODIFIED | |
-| D- | impossible | - | |
+| D- | from console | DELETED | |
 | DA | impossible | - | |
 | DM | impossible | - | |
 | DD | conflict only | - | |
