@@ -114,7 +114,7 @@ If not, maybe we should rename this item to '*Restore Files*' because at the mom
 
 I recommend sticking to the same file states as in the *Commit Window*:
 
-| Git Status | Possible to get? | Moonshine Status | Revert Command |
+| Git Status | Possible to get? | Moonshine Status | Restore Command |
 | --- | --- | --- | --- |
 | ?? | from Moonshine | ADDED | |
 | !! | .gitignore | - | |
@@ -125,11 +125,11 @@ I recommend sticking to the same file states as in the *Commit Window*:
 | A- | from console | ADDED | |
 | AA | conflict only | - | |
 | AM | from console | ADDED | |
-| AD | from console | ADDED | |
+| AD | from console | ADDED / UNCHANGED | |
 | M- | from console | MODIFIED | |
 | MA | impossible | - | |
 | MM | from console | MODIFIED | |
-| MD | from console | MODIFIED | |
+| MD | from console | MODIFIED / DELETED | |
 | D- | from console | DELETED | |
 | DA | impossible | - | |
 | DM | impossible | - | |
