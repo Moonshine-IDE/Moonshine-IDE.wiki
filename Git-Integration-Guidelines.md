@@ -121,6 +121,12 @@ Conflict Only Statuses:	UU, AA, DU, UD, DD, AU, UA
 
 I believe all other statuses are impossible to get. If I'm wrong let me know.
 
+Status meaning:
+- ADDED - file is not present in head but is present in working tree
+- MODIFIED - file is present in head in different version than in working tree
+- DELETED - file is present in head but is not present in working tree
+- ??? - file is not present in both head and working tree but was manually added to staging area. Yes, it's a hacky status for situations that should be edge cases. No matter if user decides to commit the change or restore the change the result should be the same - file disappears from the staging area. Neither TortoiseGit nor Github Desktop handle this case in satisfactory manner.
+
 ### A2. Committing
 
 I think we should be preselecting all files, including untracked files.
@@ -144,8 +150,21 @@ If not, maybe we should rename this item to '*Restore Files*' because at the mom
 
 How to restore a file based on its status:
 - Moonshine status ADDED
-  - command: `git rm -f -- || git clean -f --`
+  - Command: `git rm -f -- filePath || git clean -f -- filePath`
+  - Removes a file from both the index (if staged) and working tree
   - I believe it should work for all Git statuses: ??, A_, AM, R_ (newFile), RM (newFile)
+- Moonshine status MODIFIED
+  - Command: `git checkout head -- filePath`
+  - Gets version of a file from head, updates the index with it, then updates working tree
+  - I believe it should work for all Git statuses: _M, M_, MM
+- Moonshine status DELETED
+  - Command: `git checkout head -- filePath`
+  - Gets version of a file from head, restores it to the index, then restores it to the working tree
+  - I believe it should work for all Git statuses: _D, MD, D_, R_ (oldFile), RM (oldFile), RD (oldFile)
+- Moonshine status ???
+  - Command: `git rm -f -- filePath`
+  - Removes file from index
+  - Should work for both Git statuses: AD and RD (newfile)
 
 The confirmation button should be renamed from '*Revert Selected*' to '*Restore Selected*'
 
