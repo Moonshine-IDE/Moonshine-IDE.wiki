@@ -113,9 +113,9 @@ Statuses that require manual console work:
 | MM | MODIFIED |
 | MD | DELETED |
 | D_ | DELETED |
-| R_ | oldFile - DELETED, newFile - ADDED |
-| RM | oldFile - DELETED, newFile - ADDED |
-| RD | oldFile - DELETED, newFile - ??? |
+| R_ | <ul><li>oldFile - DELETED</li><li>newFile - ADDED</li></ul> |
+| RM | <ul><li>oldFile - DELETED</li><li>newFile - ADDED</li></ul> |
+| RD | <ul><li>oldFile - DELETED</li><li>newFile - ???</li></ul> |
  
 ## Committing
 
