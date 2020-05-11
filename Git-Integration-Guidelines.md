@@ -144,8 +144,8 @@ If not, maybe we should rename this item to '*Restore Files*' because at the mom
 
 How to restore a file based on its status:
 - Moonshine status ADDED
-`git rm -f -- || git clean -f --`
-I believe it should work for
+  - command: `git rm -f -- || git clean -f --`
+  - I believe it should work for all Git statuses: ??, A_, AM, R_ (newFile), RM (newFile)
 
 The confirmation button should be renamed from '*Revert Selected*' to '*Restore Selected*'
 
