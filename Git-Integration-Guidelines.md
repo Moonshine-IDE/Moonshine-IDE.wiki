@@ -113,9 +113,9 @@ Statuses that require manual console work:
 | MM | MODIFIED |
 | MD | DELETED |
 | D_ | DELETED |
-| R_ | <ul><li>oldFile - DELETED</li><li>newFile - ADDED</li></ul> |
-| RM | <ul><li>oldFile - DELETED</li><li>newFile - ADDED</li></ul> |
-| RD | <ul><li>oldFile - DELETED</li><li>newFile - ???</li></ul> |
+| R_ | Both:<br/><ul><li>oldFile - DELETED</li><li>newFile - ADDED</li></ul> |
+| RM | Both:<br/><ul><li>oldFile - DELETED</li><li>newFile - ADDED</li></ul> |
+| RD | Both:<br/><ul><li>oldFile - DELETED</li><li>newFile - ???</li></ul> |
 
 Conflict Only Statuses:	UU, AA, DU, UD, DD, AU, UA
 
