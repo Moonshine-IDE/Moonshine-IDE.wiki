@@ -134,6 +134,7 @@ I think we should be preselecting all files, including untracked files.
 When user clicks commit button we should:
 1. Build a pathspec of all selected files
 1. Run `git add -- pathspec`
+1. After adding all changes it may happen that there are no changes to commit (added changes nullified themselves). We should take that into account.
 1. Run `git commit -- pathspec`
 
  
