@@ -85,7 +85,39 @@ Although we’re not letting the users rebase directly from our UI it would be b
 | ![](images/git-menu-remote-repo.png) | ![](images/git-menu-rebasing.png) | ![](images/git-menu-merging.png) |
 
 
-## Commiting
+## File Operations Using Simplified and Faithful Approach
+When designing Git integrations you can go for Simplified Approach (pretend Git staging area doesn't exist) or Faithful Approach (show staging area and let user manipulate it). Currently we're closer to Simplified Approach so I'll try to stick to that. However, there are certain compromises you have to make using Simplified Approach so I'll try to document Faithful Approach just in case.
+
+The chosen approach changes how to handle file statuses, committing and restoring files but it shouldn't (hopefully) change a lot in terms of merging.
+
+## A. The Simplified Approach
+
+### A1. File Statuses
+
+When using `git status --porcelain` you get a Git File Status for every file that changed. Here's how you can simplify these statuses for users not familiar with staging area:
+
+Statuses that doesn't require manual console work:
+| Git Status | Moonshine Status |
+| --- | --- |
+| ?? | ADDED |
+| _M | MODIFIED |
+| _D | DELETED |
+
+Statuses that require manual console work:
+| Git Status | Moonshine Status |
+| --- | --- |
+| A_ | ADDED |
+| AM | ADDED |
+| AD | ??? |
+| M_ | MODIFIED |
+| MM | MODIFIED |
+| MD | DELETED |
+| D_ | DELETED |
+| R_ | oldFile - DELETED, newFile - ADDED |
+| RM | oldFile - DELETED, newFile - ADDED |
+| RD | oldFile - DELETED, newFile - ??? |
+ 
+## Committing
 
 I recommend sticking to the strategy of ignoring the staging area (at least for now). When doing so, there are only three states a file can be in a commit window:
 - Untracked - we can display it as ADDED and mark with green letter A
