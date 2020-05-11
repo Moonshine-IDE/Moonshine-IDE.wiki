@@ -121,7 +121,7 @@ Conflict Only Statuses:	UU, AA, DU, UD, DD, AU, UA
 
 I believe all other statuses are impossible to get. If I'm wrong let me know.
 
-Status meaning:
+Moonshine Status meaning:
 - ADDED - file is not present in head but is present in working tree
 - MODIFIED - file is present in head in different version than in working tree
 - DELETED - file is present in head but is not present in working tree
@@ -132,9 +132,9 @@ Status meaning:
 I think we should be preselecting all files, including untracked files.
 
 When user clicks commit button we should:
-1. Build a pathspec1 of all selected files
-1. Run `git add -- pathspec1`
-1. Run `git commit -- pathspec2`
+1. Build a pathspec of all selected files
+1. Run `git add -- pathspec`
+1. Run `git commit -- pathspec`
 
  
 ### A3. Restoring files
@@ -150,19 +150,19 @@ If not, maybe we should rename this item to '*Restore Files*' because at the mom
 
 How to restore a file based on its status:
 - Moonshine status ADDED
-  - Command: `git rm -f -- filePath || git clean -f -- filePath`
+  - Command: `git rm -f -- pathspec || git clean -f -- pathspec`
   - Removes a file from both the index (if staged) and working tree
   - I believe it should work for all Git statuses: ??, A_, AM, R_ (newFile), RM (newFile)
 - Moonshine status MODIFIED
-  - Command: `git checkout head -- filePath`
+  - Command: `git checkout head -- pathspec`
   - Gets version of a file from head, updates the index with it, then updates working tree
   - I believe it should work for all Git statuses: _M, M_, MM
 - Moonshine status DELETED
-  - Command: `git checkout head -- filePath`
+  - Command: `git checkout head -- pathspec`
   - Gets version of a file from head, restores it to the index, then restores it to the working tree
   - I believe it should work for all Git statuses: _D, MD, D_, R_ (oldFile), RM (oldFile), RD (oldFile)
 - Moonshine status ???
-  - Command: `git rm -f -- filePath`
+  - Command: `git rm -f -- pathspec`
   - Removes file from index
   - Should work for both Git statuses: AD and RD (newfile)
 
