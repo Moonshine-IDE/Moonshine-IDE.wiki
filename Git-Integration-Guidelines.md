@@ -116,27 +116,25 @@ Statuses that require manual console work:
 | R_ | <ul><li>oldFile - DELETED</li><li>newFile - ADDED</li></ul> |
 | RM | <ul><li>oldFile - DELETED</li><li>newFile - ADDED</li></ul> |
 | RD | <ul><li>oldFile - DELETED</li><li>newFile - ???</li></ul> |
- 
-## Committing
 
-I recommend sticking to the strategy of ignoring the staging area (at least for now). When doing so, there are only three states a file can be in a commit window:
-- Untracked - we can display it as ADDED and mark with green letter A
-- Modified - we can display it as MODIFIED and mark with yellow letter M
-- Deleted - we can display it as DELETED and mark with red letter D
+Conflict Only Statuses:	UU, AA, DU, UD, DD, AU, UA
 
-I think we should preselect all files, including untracked files.
+I believe all other statuses are impossible to get. If I'm wrong let me know.
+
+### A2. Committing
+
+I think we should be preselecting all files, including untracked files.
 
 When user clicks commit button we should:
-1. Build a pathspec1 of all *untracked && selected* files
-1. Build a pathspec2 of all *selected* files
+1. Build a pathspec1 of all selected files
 1. Run `git add -- pathspec1`
 1. Run `git commit -- pathspec2`
 
-
-## Restoring files
+ 
+### A3. Restoring files
 
 At the moment this menu item is named '*Status*'.
-We should consider if we want to include in the future more status information:
+We should consider if we want to include more status information in the future:
 - Current branch name
 - Is in detached head mode
 - Is branch in sync with remote
@@ -144,28 +142,10 @@ We should consider if we want to include in the future more status information:
 
 If not, maybe we should rename this item to '*Restore Files*' because at the moment it’s all that it does.
 
-I recommend sticking to the same file states as in the *Commit Window*:
-
-| Git Status | Possible to get? | Moonshine Status | Restore Command |
-| --- | --- | --- | --- |
-| ?? | from Moonshine | ADDED | |
-| !! | .gitignore | - | |
-| -- | unchanged | - | |
-| -A | impossible | - | |
-| -M | from Moonshine | MODIFIED | |
-| -D | from Moonshine | DELETED | |
-| A- | from console | ADDED | |
-| AA | conflict only | - | |
-| AM | from console | ADDED | |
-| AD | from console | ADDED / UNCHANGED | |
-| M- | from console | MODIFIED | |
-| MA | impossible | - | |
-| MM | from console | MODIFIED | |
-| MD | from console | MODIFIED / DELETED | |
-| D- | from console | DELETED | |
-| DA | impossible | - | |
-| DM | impossible | - | |
-| DD | conflict only | - | |
+How to restore a file based on its status:
+- Moonshine status ADDED
+`git rm -f -- || git clean -f --`
+I believe it should work for
 
 The confirmation button should be renamed from '*Revert Selected*' to '*Restore Selected*'
 
