@@ -240,7 +240,7 @@ She goes to Git Menu and chooses '*Resolve Conflicts*'. This is what she sees:
 ![](images/resolve-conflicts-unresolved.png)
 
 #### Step 3
-Looking at the conflicts she realizes that while she renamed `OldFile.txt -> NewFileA.txt` someone else renamed the same file `OldFile.txt -> NewFileB.txt`. First she needs to manually check for file content changes - Moonshine IDE doesn't show you the diffs. After realizing neither file was modified substantially she decides to stick with her changes. She chooses '*Keep Ours*', '*Delete*' and '*Delete*' from the dropdowns and sees this:
+Looking at the conflicts she realizes that while she renamed `OldFile.txt -> NewFileA.txt` someone else renamed the same file `OldFile.txt -> NewFileB.txt`. She decides to stick with her changes, so she chooses '*Keep Ours*', '*Delete*' and '*Delete*' from the dropdowns and sees this:
 ![](images/resolve-conflicts-partially-resolved.png)
 Because all keep/delete conflicts are now resolved the '*Continue*' button is now enabled.
 
