@@ -86,15 +86,23 @@ Although we’re not letting the users rebase directly from our UI it would be b
 
 
 ## File Operations Using Simplified and Faithful Approach
-When designing Git integrations you can go for Simplified Approach (pretend Git staging area doesn't exist) or Faithful Approach (show staging area and let user manipulate it). Currently we're closer to Simplified Approach so I'll try to stick to that. However, there are certain compromises you have to make using Simplified Approach so I'll try to document Faithful Approach just in case.
+When designing Git integrations you can go for Simplified Approach (pretend Git staging area doesn't exist) or Faithful Approach (show staging area and let the user manipulate it). Currently we're doing the Simplified Approach with the exception of showing the user complex file statuses like MM, AD, etc.
 
-The chosen approach changes how to handle file statuses, committing and restoring files but it shouldn't (hopefully) change a lot in terms of merging.
+Both approaches have their pros and cons. For now, I'm focusing only on the Simplified Approach, because it's a lot closer to what we already have, but if at any point you decide that Faithful Approach would be better then I can also describe how to switch to the Faithful Approach.
+
+The chosen approach will have impact on file statuses, committing and restoring. I think it should not have impact on merging and resolving conflicts (if we block the commit and restore options during conflicts).
 
 ## A. The Simplified Approach
 
 ### A1. File Statuses
 
 When using `git status --porcelain` you get a Git File Status for every file that changed. Here's how you can simplify these statuses for users not familiar with staging area:
+
+Moonshine Status:
+- ADDED - file is not present in head but is present in working tree
+- MODIFIED - file is present in head in different version than in working tree
+- DELETED - file is present in head but is not present in working tree
+- ??? - file is not present in both head and working tree but was manually added to staging area. Yes, it's a hacky status for situations that should be edge cases. No matter if user decides to commit the change or restore the change the result should be the same - file disappears from the staging area. Neither TortoiseGit nor Github Desktop handle this case in satisfactory manner. If you have a better idea how to name this status, please let me know.
 
 Statuses that doesn't require manual console work:
 | Git Status | Moonshine Status |
@@ -117,15 +125,9 @@ Statuses that require manual console work:
 | RM | Both:<br/><ul><li>oldFile - DELETED</li><li>newFile - ADDED</li></ul> |
 | RD | Both:<br/><ul><li>oldFile - DELETED</li><li>newFile - ???</li></ul> |
 
-Conflict Only Statuses:	UU, AA, DU, UD, DD, AU, UA
+Conflict Only Statuses:	UU, AA, DU, UD, DD, AU, UA - no need to show in commit/restore window, they will be shown in resolve conflicts window.
 
 I believe all other statuses are impossible to get. If I'm wrong let me know.
-
-Moonshine Status meaning:
-- ADDED - file is not present in head but is present in working tree
-- MODIFIED - file is present in head in different version than in working tree
-- DELETED - file is present in head but is not present in working tree
-- ??? - file is not present in both head and working tree but was manually added to staging area. Yes, it's a hacky status for situations that should be edge cases. No matter if user decides to commit the change or restore the change the result should be the same - file disappears from the staging area. Neither TortoiseGit nor Github Desktop handle this case in satisfactory manner.
 
 ### A2. Committing
 
@@ -168,6 +170,18 @@ How to restore a file based on its status:
   - Should work for both Git statuses: AD and RD (newfile)
 
 The confirmation button should be renamed from '*Revert Selected*' to '*Restore Selected*'
+
+### Pros and Cons of Simplified Approach
+
+Pros:
+- Great for users who start with Git and don't know how to handle Staging Area
+- Very close to what we already have
+
+Cons:
+- Need some gymnastic to simplify statuses.
+- Need to split staging area renames into two statuses
+- Hacky ??? status
+- Less flexibility than being able to control staging area
 
 ## Working with branches
 
