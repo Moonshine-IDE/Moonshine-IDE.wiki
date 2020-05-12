@@ -232,30 +232,21 @@ The user needs to manually click the '*Refresh button*' to see this change.
 
 ### Conflict resolution scenario
 
-Step 1
-User renames OldFile.txt -> NewFileA.txt. She also modifies SomeFile.txt and OtherFile.txt. She commits her changes and merges other branch using MoonshineIDE. The console informs her she got conflicts.
+#### Step 1
+User renames `OldFile.txt -> NewFileA.txt`. She also modifies `SomeFile.txt` and `OtherFile.txt`. She commits her changes and merges other branch using Moonshine IDE. The console informs her she got conflicts.
 
-Step 2
-She goes to Git Menu and chooses Resolve Conflicts. This is what she sees:
+#### Step 2
+She goes to Git Menu and chooses '*Resolve Conflicts*'. This is what she sees:
 ![](images/resolve-conflicts-unresolved.png)
 
-Step 3
-Looking at the conflicts she realizes that while she renamed OldFile.txt -> NewFileA.txt someone else renamed the same file OldFile.txt -> NewFileB.txt. First she needs to manually check for file content changes - Moonshine IDE doesn't show you the diffs. After realizing neither file was modified substantially she decides to stick with her changes. She chooses Keep Ours, Delete and Delete from dropdowns and sees this:
+#### Step 3
+Looking at the conflicts she realizes that while she renamed `OldFile.txt -> NewFileA.txt` someone else renamed the same file `OldFile.txt -> NewFileB.txt`. First she needs to manually check for file content changes - Moonshine IDE doesn't show you the diffs. After realizing neither file was modified substantially she decides to stick with her changes. She chooses '*Keep Ours*', '*Delete*' and '*Delete*' from the dropdowns and sees this:
 ![](images/resolve-conflicts-partially-resolved.png)
-Because all keep/delete conflicts are now resolved the 'Continue' button is now enabled.
+Because all keep/delete conflicts are now resolved the '*Continue*' button is now enabled.
 
-Step 4
-She decides to also resolve file content conflicts. She clicks on dropdowns to manually edit the files SomeFile.txt and OtherFile.txt. After resolving the conflicts she comes back to the 'Resolve Conflicts' window. She realizes nothing changes so she clicks on 'Refresh' button. Now she sees:
+#### Step 4
+She decides to also resolve file content conflicts. She clicks on the dropdowns to manually edit the files `SomeFile.txt` and `OtherFile.txt`. After resolving the conflicts she comes back to the '*Resolve Conflicts*' window. She realizes nothing changed, so she clicks on '*Refresh*' button. Now she sees:
 ![](images/resolve-conflicts-all-resolved.png)
 So she continues with the merge.
-
-Continue Merge scenario:
-1. When all type A. conflicts are resolved we enable '*Continue Merge*' button
-1. When user clicks '*Continue Merge*' button
-1. If there are any type B. conflicts user is asked if he wants to proceed 
-(it is very easy to mistake any legit ======= for conflict)
-1. We build pathspec1 for all marked to deletion files and run `git clean -f  -- pathspec1`
-1. We build pathspec2 for all conflict files and run `git add -- pathspec2`
-1. We run `git merge --continue`
 
 
