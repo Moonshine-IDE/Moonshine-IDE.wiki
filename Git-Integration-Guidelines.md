@@ -251,13 +251,6 @@ Looking at the conflicts she realizes that while she renamed `OldFile.txt -> New
 
 ![](images/resolve-conflict-steps/Step1b.png)
 
-The commands we should run when the user chooses the resolution from dropdowns:
-- Keep Ours - `git checkout head -- file`
-- Keep Theris - `git checkout merge_head -- file`
-- Delete - `git rm -f -- file`
-
-You can safely keep switching between different resolutions multiple times.
-
 ![](images/resolve-conflict-steps/Step2a.png)
 
 ![](images/resolve-conflict-steps/Step2b.png)
@@ -267,6 +260,13 @@ You can safely keep switching between different resolutions multiple times.
 ![](images/resolve-conflict-steps/Step3b.png)
 
 Because all keep/delete conflicts are now resolved the '*Continue*' button is now enabled.
+
+The commands we should run when the user chooses the resolution from dropdowns:
+- Keep Ours - `git checkout head -- file`
+- Keep Theris - `git checkout merge_head -- file`
+- Delete - `git rm -f -- file`
+
+You can safely keep switching between different resolutions multiple times.
 
 #### Step 4
 She decides to also resolve file content conflicts. She clicks on the dropdowns to manually edit the files `SomeFile.txt` and `OtherFile.txt`.
