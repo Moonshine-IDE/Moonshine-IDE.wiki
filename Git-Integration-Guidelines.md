@@ -251,6 +251,12 @@ Looking at the conflicts she realizes that while she renamed `OldFile.txt -> New
 
 ![](images/resolve-conflict-steps/Step1b.png)
 
+The commands we should run when the user chooses resolution from the dropdown:
+- Keep Ours - `git checkout head -- file`
+- Keep Theris - `git checkout merge_head -- file`
+- Delete - `git rm -f -- file`
+You can safely keep switching between different resolutions multiple times.
+
 ![](images/resolve-conflict-steps/Step2a.png)
 
 ![](images/resolve-conflict-steps/Step2b.png)
