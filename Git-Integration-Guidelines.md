@@ -241,23 +241,34 @@ User renames `OldFile.txt -> NewFileA.txt`. She also modifies `SomeFile.txt` and
 
 #### Step 2
 She goes to Git Menu and chooses '*Resolve Conflicts*'. This is what she sees:
+
 ![](images/resolve-conflict-steps/Step0.png)
 
 #### Step 3
 Looking at the conflicts she realizes that while she renamed `OldFile.txt -> NewFileA.txt` someone else renamed the same file `OldFile.txt -> NewFileB.txt`. She decides to stick with her changes, so she chooses '*Keep Ours*', '*Delete*' and '*Delete*' from the dropdowns and sees this:
+
 ![](images/resolve-conflict-steps/Step1a.png)
+
 ![](images/resolve-conflict-steps/Step1b.png)
+
 ![](images/resolve-conflict-steps/Step2a.png)
+
 ![](images/resolve-conflict-steps/Step2b.png)
+
 ![](images/resolve-conflict-steps/Step3a.png)
+
 ![](images/resolve-conflict-steps/Step3b.png)
+
 Because all keep/delete conflicts are now resolved the '*Continue*' button is now enabled.
 
 #### Step 4
-She decides to also resolve file content conflicts. She clicks on the dropdowns to manually edit the files `SomeFile.txt` and `OtherFile.txt`. 
+She decides to also resolve file content conflicts. She clicks on the dropdowns to manually edit the files `SomeFile.txt` and `OtherFile.txt`.
+
 ![](images/resolve-conflict-steps/Step4a.png)
+
 She resolves the conflicts in Moonshine IDE editor or any other editor.
 When she comes back to the '*Resolve Conflicts*' window the conflict markers are still red. She needs to press the '*Refresh*' button. This performs regex search for conflict markers in the conflicted files. Now she sees:
+
 ![](images/resolve-conflict-steps/Step4b.png)
 
 So she continues with the merge.
