@@ -202,15 +202,17 @@ I will add this section later.
 ## Conflicts
 
 ### Resolving Merge Conflicts
-After merging and having conflicts we should end up in MERGING state. When in MERGING state Git menu should look like this:
+After merging and having conflicts we should end up in MERGING state. When in MERGING state, Git menu should look like this:
 
 ![](images/git-menu-merging.png)
 
 After clicking on '*Resolve Conflicts*' a new window should appear:
 
-![](images/resolve-conflicts-window.png)
+![](images/resolve-conflict-steps/Step0.png)
 
 ### How to find conflict files
+
+Run `git status --porcelain` and look for these conflict statuses:
 
 | Status | Conflict | Resolve Dropdown Menu |
 | --- | --- | --- |
@@ -229,15 +231,8 @@ After clicking on '*Resolve Conflicts*' a new window should appear:
 
 ### Conflict types
 As you can see there are two major conflict types:
-- A. Deciding whether the file should be kept or deleted
-- B. Deciding on the content of the file
-
-When dealing with A. we can turn the conflict marker from [N] to [Y] as soon as the user chooses to keep or delete the file.
-
-When dealing with B. we can use a regex:
-`<<<<<<<|=======|>>>>>>>`
-To decide when to turn [N] to [Y].
-The user needs to manually click the '*Refresh button*' to see this change.
+- Conflicts in the content of the file: `UU`, `AA`. There are git conflict markers inside the files themselves. Those conflict can be handled in external editors like Notepad, VSCode or KDiff3. When dealing with these conflicts it's hard to tell when they are resolved. One of the ways to do so, is to look inside the files for conflict markers.
+- Deciding whether the file should be kept or deleted: `DU`, `UD`, `DD`, `AU`, `UA`. Those should be resolved inside Moonshine IDE, because Moonshine IDE performed the merge. When dealing with these conflicts we can turn the conflict marker from red to green as soon as the user chooses to keep or delete the file.
 
 ### Conflict resolution scenario
 
@@ -246,16 +241,25 @@ User renames `OldFile.txt -> NewFileA.txt`. She also modifies `SomeFile.txt` and
 
 #### Step 2
 She goes to Git Menu and chooses '*Resolve Conflicts*'. This is what she sees:
-![](images/resolve-conflicts-unresolved.png)
+![](images/resolve-conflict-steps/Step0.png)
 
 #### Step 3
 Looking at the conflicts she realizes that while she renamed `OldFile.txt -> NewFileA.txt` someone else renamed the same file `OldFile.txt -> NewFileB.txt`. She decides to stick with her changes, so she chooses '*Keep Ours*', '*Delete*' and '*Delete*' from the dropdowns and sees this:
-![](images/resolve-conflicts-partially-resolved.png)
+![](images/resolve-conflict-steps/Step1a.png)
+![](images/resolve-conflict-steps/Step1b.png)
+![](images/resolve-conflict-steps/Step2a.png)
+![](images/resolve-conflict-steps/Step2b.png)
+![](images/resolve-conflict-steps/Step3a.png)
+![](images/resolve-conflict-steps/Step3b.png)
 Because all keep/delete conflicts are now resolved the '*Continue*' button is now enabled.
 
 #### Step 4
-She decides to also resolve file content conflicts. She clicks on the dropdowns to manually edit the files `SomeFile.txt` and `OtherFile.txt`. After resolving the conflicts she comes back to the '*Resolve Conflicts*' window. She realizes nothing changed, so she clicks on '*Refresh*' button. Now she sees:
-![](images/resolve-conflicts-all-resolved.png)
+She decides to also resolve file content conflicts. She clicks on the dropdowns to manually edit the files `SomeFile.txt` and `OtherFile.txt`. 
+![](images/resolve-conflict-steps/Step4a.png)
+She resolves the conflicts in Moonshine IDE editor or any other editor.
+When she comes back to the '*Resolve Conflicts*' window the conflict markers are still red. She needs to press the '*Refresh*' button. This performs regex search for conflict markers in the conflicted files. Now she sees:
+![](images/resolve-conflict-steps/Step4b.png)
+
 So she continues with the merge.
 
 
