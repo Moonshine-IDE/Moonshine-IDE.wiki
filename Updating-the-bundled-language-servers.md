@@ -37,7 +37,7 @@ Moonshine IDE implements the [language server protocol](https://microsoft.github
 
 1. Delete the contents of _ide/MoonshineSharedCore/src/elements/haxe-language-server_ to remove the old version of the language server.
 
-1. Build [vshaxe/haxe-language-server](https://github.com/vshaxe/haxe-language-server) from source and find the compiled output in the _bin_ folder.
+1. Build [vshaxe/haxe-language-server](https://github.com/vshaxe/haxe-language-server) from source (see the README for instructions) and find the compiled output in the _bin_ folder.
 
 1. Copy the files from _bin_ into _ide/MoonshineSharedCore/src/elements/haxe-language-server_.
 
