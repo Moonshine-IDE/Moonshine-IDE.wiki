@@ -41,6 +41,8 @@ Moonshine IDE implements the [language server protocol](https://microsoft.github
 
 1. Copy the files from _bin_ into _ide/MoonshineSharedCore/src/elements/haxe-language-server_.
 
+1. Copy _LICENSE.md_ into _ide/MoonshineSharedCore/src/elements/haxe-language-server_.
+
 ## Java
 
 1. Delete the contents of _ide/MoonshineSharedCore/src/elements/jdt-language-server_ to remove the old version of the language server.
