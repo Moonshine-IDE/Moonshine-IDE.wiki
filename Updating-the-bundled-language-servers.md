@@ -21,7 +21,7 @@ Moonshine IDE implements the [language server protocol](https://microsoft.github
 
 1. Extract the archive's contents.
 
-1. Find the _bin_ and _bundled-compiler_ folders in the archive, and copy them to _ide/MoonshineSharedCore/src/elements/as3mxml-language-server_.
+1. Copy the contents of the _extension_ folder from the archive to _ide/MoonshineSharedCore/src/elements/as3mxml-language-server_.
 
 1. Copy _moonshine-as3mxml.jar_ back to its original location.
 
