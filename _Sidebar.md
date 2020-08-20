@@ -3,7 +3,7 @@
 ## Language server
 - [Connect to a custom language server](Connect-to-a-custom-language-server)
 - [Updating the bundled debug adapters](Updating-the-bundled-debug-adapters)
-- [Updating the bundled language servers](Updating-the-bundled-debug-adapters)
+- [Updating the bundled language servers](Updating-the-bundled-language-servers)
 
 ## Moonshine IDE
 - [Known Issues](Known-Issues)
