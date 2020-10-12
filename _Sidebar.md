@@ -9,6 +9,7 @@
 - [Known Issues](Known-Issues)
 - [Running Moonshine instance through Moonshine IDE](Running-Moonshine-instance-through-Moonshine-IDE)
 - [Link Related Projects with moonshine dependencies.xml](Link-Related-Projects-with-moonshine-dependencies.xml)
+- [Moonshine IDE release steps](Moonshine-IDE-release-steps)
 
 ## Discussion
 - [Git Integration Guidelines](Git-Integration-Guidelines)
