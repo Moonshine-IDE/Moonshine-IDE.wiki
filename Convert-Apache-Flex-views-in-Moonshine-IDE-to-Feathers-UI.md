@@ -385,6 +385,29 @@ private function setLightLabelStyles(label:Label):Void {
 
 You can see that the two styles of labels have different font colors.
 
+
+### Externs
+
+Various common utility classes and value objects are used throughout Moonshine. These classes have not yet been ported to Haxe, but they can be accessed by Haxe code if they are exposed as Haxe "externs" in the _externs_ folder of the _MoonshineGUICore_ project. If an extern class is missing, feel free to add it. Some existing extern classes may be missing properties or methods, and they may be added, if needed. Warning: As explained above, try to avoid exposing global singletons like `IDEModel` and `GlobalEventDispatcher` as extern classes.
+
+Here's a simple example of how to create an extern class:
+
+```hx
+package actionScripts.valueObjects;
+
+extern class MyExternClass {
+	public var someVariable:String;
+
+	@:flash.property
+	public var someGetter(default, never):Bool;
+
+	@:flash.property
+	public var someGetterAndSetter(default, default):Int;
+
+	public function someMethod(arg:Float):Void;
+}
+```
+
 ## Additional tips
 
 - Flex views may contain Feathers UI views, but Feathers UI views must never contain Flex views. When you start converting a component to Feathers UI, expect to convert all of its children at the same time. Start as deep as you find managable, and work your way up the display list.
