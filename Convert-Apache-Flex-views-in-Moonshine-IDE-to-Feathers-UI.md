@@ -415,3 +415,11 @@ extern class MyExternClass {
 - If you write Haxe code with AIR-only APIs (such as file system access or native process launching), expect to rewrite that code in the future. In some cases, Moonshine provides abstractions that will help, such as the `FileLocation` and `FileWrapper` classes. These were originally written to allow the core Moonshine codebase to be used to build both a desktop app and a web app, but they also come in handy for moving from AIR to Haxe/OpenFL. There isn't a Moonshine alternative to `NativeProcess` at this time, so this code will need to stick with AIR APIs for now and we'll modify it to handle multiple targets in later milestones.
 - If a feature is missing in Feathers UI, work with Josh Tynjala to get it added. If you're not sure whether or not a feature is available after checking the docs, ask Josh and he can guide you.
 - Try to avoid committing the binary _.swc_ file too frequently. It's often best to wait until you need others to test your changes. Multiple versions of binary files can make our Git repository very larger. In the future, once all code is written in Haxe, we won't need to build and commit this _.swc_ file anymore.
+
+## Further Reading
+
+- [Feathers UI documentation](https://feathersui.com/learn/haxe-openfl/)
+- [Feathers UI API Reference](https://api.feathersui.com/)
+- [OpenFL documentation](https://www.openfl.org/learn/)
+- [OpenFL ActionScript 3.0 Conversion Guide](https://books.openfl.org/as3-conversion-guide/)
+- [OpenFL API Reference](https://api.feathersui.com/)
