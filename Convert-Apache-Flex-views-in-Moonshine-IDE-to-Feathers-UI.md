@@ -167,17 +167,6 @@ Always call `super.update()`, or some features implemented by the superclass may
 
 After `update()`, you can add additional methods and event listeners. Basically, anything that you might put into an MXML `<fx:Script>` element.
 
-All new views must be reference in _HaxeClasses.hx_ at the root of the MoonshineGUICore project.
-
-```hx
-import moonshine.plugin.locations.view.LocationsView;
-class HaxeClasses {
-	public var LocationsView:LocationsView;
-}
-```
-
-This ensures that the view will be compiled into the _.swc_ library that we'll link in ActionScript.
-
 ### LocationsPlugin
 
 Each Moonshine view is generally associated with a _plugin_ class. The plugin is basically a place where communications between the view and the rest of Moonshine are handled. Ideally, the view won't know anything about Moonshine's global state, and it will mostly deal with _value objects_ received from the plugin, while dispatching custom events for any changes that are required.
