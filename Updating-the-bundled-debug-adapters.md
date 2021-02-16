@@ -73,6 +73,8 @@ Moonshine IDE implements the [debug adapter protocol](https://microsoft.github.i
     rm .gitignore
     ```
 
+Some libraries may be missing on your system when you try to run `haxe build.hxml`. If this command fails, install the library and try again.
+
 ## HXCPP
 
 1. Delete the contents of _ide/MoonshineSharedCore/src/elements/hxcpp-debug-adapter_ to remove the old version of the HXCPP debugger.
