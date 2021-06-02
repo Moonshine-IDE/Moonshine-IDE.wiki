@@ -5,6 +5,7 @@
 1. Updates iTunesConnect version update details from CHANGELOG.md
 1. Ensure no certificate details or native build information supplied in build-lib.xml
 1. Update application updater version at server
+   (/var/www/html/moonshine/downloads/updater.xml)
 1. Ensure CHANGELOG.md file has no 'pending' mark against to-be-release version number or anything
 1. Sanity test Moonshine IDE release candidate: 
 
