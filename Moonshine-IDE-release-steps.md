@@ -13,13 +13,20 @@
 1. Upgrade from the previous stable version
 1. Uninstall both Moonshine IDE and Moonshine SDK Installer
 1. Delete the specific folders on the OS that may have had remnants of the old installs:
-    [ list ]
+   - Windows:
+     - C:\MoonshineSDKs
+	 - C:\Users\%USERNAME%\AppData\Roaming\net.prominic.MoonshineSDKInstaller
+	 - C:\Users\%USERNAME%\AppData\Roaming\com.moonshine-ide
+   - macOS:
+     TBD!
 1. Clean install Moonshine IDE
 1. SDK Installer should be installed and launched, followed by pressing "Install Everything"
 1. Download all sdks including Apache Royale nightly build
 1. The `Subversion->Grant Permission` and `Git->Grant Permission` needs to be run and confirmed it worked
 1. The Git repository access should then be configured in Moonshine such that this screen works:
-    [ screen ]
+
+   ![](images/git-screen.jpg)
+
 1. Create each type of projects available in Moonshine
 1. Close and re-open through Recent icons
 1. Re-open through `Project -> Import` dialog
