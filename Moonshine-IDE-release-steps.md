@@ -8,19 +8,52 @@
    - /var/www/html/moonshine/downloads/updater.xml
    - /var/www/html/moonshine/downloads/msdki/MoonshineSDKInstaller_update_v2.xml
 1. Ensure CHANGELOG.md file has no 'pending' mark against to-be-release version number or anything
-1. Sanity test Moonshine IDE release candidate: 
 
-    - Upgrade from the previous stable version
-    - Clean install the new version
-    - Download sdk installer
-    - Download all sdks including Apache Royale nightly build
-    - Test compile Prominic's MyAccount
-    - Create each type of projects available in Moonshine
-    - Close and re-open through Recent icons
-    - Re-open through `Project -> Import` dialog
-    - General open/close editors using the mouse and keyboard shortcuts
-    - Build each project (if possible) and debug where it's applicable
-    - Check `Help -> Getting Started` reports appropriately
-    - Check `Help -> About` reports appropriately
+# Sanity test Moonshine IDE release candidate:
+1. Upgrade from the previous stable version
+1. Uninstall both Moonshine IDE and Moonshine SDK Installer
+1. Delete the specific folders on the OS that may have had remnants of the old installs:
+    [ list ]
+1. Clean install Moonshine IDE
+1. SDK Installer should be installed and launched, followed by pressing "Install Everything"
+1. Download all sdks including Apache Royale nightly build
+1. The `Subversion->Grant Permission` and `Git->Grant Permission` needs to be run and confirmed it worked
+1. The Git repository access should then be configured in Moonshine such that this screen works:
+    [ screen ]
+1. Create each type of projects available in Moonshine
+1. Close and re-open through Recent icons
+1. Re-open through `Project -> Import` dialog
+1. General open/close editors using the mouse and keyboard shortcuts
+1. Build each project (if possible) and debug where it's applicable
+1. Check `Help -> Getting Started` reports appropriately
+1. Check `Help -> About` reports appropriately
+1. The following projects should be checked out and confirmed they can COMPILE and RUN: 
 
+- Royale / Groovy / Ratpack:
+  - Recaptch test application
+
+- Flex/AIR:
+  - Moonshine itself
+  - Native
+
+- Haxe/AIR:
+  - GB-Auth
+
+- Groovy/Grails:
+  - SwitchBoard
+  - Structure4Notes
+
+- Java:
+  - DominoMeter Java Add-In
+  - Jedi
+  - STARTcloud
+  - SystemHealth
+
+- Notes/Domino:
+  - The new Domino Visual Editor needs to be tested for creating a basic NSF which can confirm launch in the Notes Client.
+  - Domino Form Builder to easily define a few fields and generate an NSF
+
+# Release
+1. Copy nightly builds to next stable locations
 1. After the release update the links on https://moonshine-ide.com website
+1. Push new chocolatey package
