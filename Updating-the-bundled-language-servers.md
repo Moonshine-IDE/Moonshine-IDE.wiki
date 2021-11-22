@@ -62,5 +62,4 @@ Moonshine IDE implements the [language server protocol](https://microsoft.github
     - _config_ss_mac_
     - _config_ss_linux_
     - _features_
-    - _PaxHeaders.X_
     - _plugins_
