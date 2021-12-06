@@ -23,8 +23,8 @@ Moonshine IDE implements the [debug adapter protocol](https://microsoft.github.i
     ```sh
     npm install
     npm run build
-    npm prune --production
     npm dedupe
+    npm prune --production
     rm .gitignore
     rm -r test
     rm -r out/test
@@ -46,8 +46,8 @@ Moonshine IDE implements the [debug adapter protocol](https://microsoft.github.i
     ```sh
     npm install
     npm run build
-    npm prune --production
     npm dedupe
+    npm prune --production
     rm .gitignore
     rm -r node_modules/.cache
     rm -r testdata
@@ -68,8 +68,8 @@ Moonshine IDE implements the [debug adapter protocol](https://microsoft.github.i
     ```sh
     npm install
     haxe build.hxml
-    npm prune --production
     npm dedupe
+    npm prune --production
     rm .gitignore
     ```
 
@@ -90,8 +90,8 @@ Some libraries may be missing on your system when you try to run `haxe build.hxm
     ```sh
     npm install
     haxe build.hxml
-    npm prune --production
     npm dedupe
+    npm prune --production
     rm .gitignore
     ```
 
