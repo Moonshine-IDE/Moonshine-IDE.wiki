@@ -1,0 +1,1 @@
+TODO:  Summary of the workflow and design for Visual Editor and Domino Visual Editor.  This should include a description of the different repositories/projects involved.
