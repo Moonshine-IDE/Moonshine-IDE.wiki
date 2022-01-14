@@ -1,1 +1,101 @@
-TODO:  Summary of the workflow and design for Visual Editor and Domino Visual Editor.  This should include a description of the different repositories/projects involved.
+## Summary
+
+Visual Editor provides a way to design an interface visually and then generate an application based on this design in different languages
+
+There are currently three different versions of the Visual Editor.  We would like to [unify these designs](https://github.com/Moonshine-IDE/Moonshine-IDE/issues/787):
+- Flex Visual Editor ([#6](https://github.com/Moonshine-IDE/Moonshine-IDE/issues/6)).  Convert mockup components to Flex code.  This design is obsolete.
+- PrimeFaces Visual Editor ([#165](https://github.com/Moonshine-IDE/Moonshine-IDE/issues/165)).  This was intended to be the main framework, which would be used for different languages.  Currently this only supports PrimeFaces
+- Domino Visual Editor - This has new components that are based on the components in HCL Domino Designer.   For now, this is independent of the PrimeFaces Visual Editor components.  The following languages are supported for output:
+    - [Domino](https://github.com/Moonshine-IDE/Moonshine-IDE/issues/646) - Generate a Domino database.  Only forms are supported currently:
+    - [Royale](https://github.com/Moonshine-IDE/Moonshine-IDE/issues/675) - Generate a Royale UI application.  This will require a backend implementation.
+
+## Repository Overview
+
+### VisualEditorConverterLib
+
+Repository:  https://github.com/Moonshine-IDE/VisualEditorConverterLib
+
+Purpose:  Define object representations of the Visual Editor components, and converters for the different target languages.
+
+Major Classes and Packages:
+- [Components](https://github.com/Moonshine-IDE/VisualEditorConverterLib/tree/master/src/components)
+    - [Domino components](https://github.com/Moonshine-IDE/VisualEditorConverterLib/tree/master/src/components/domino)
+- [Converters](https://github.com/Moonshine-IDE/VisualEditorConverterLib/tree/master/src/converter)
+- TODO:  Describe any other major packages or directories
+
+### MockupVisualEditor
+
+Repository:  https://github.com/Moonshine-IDE/MockupVisualEditor
+
+Purpose:  Implement the mockup editor UI.
+
+Major Packages and Classes:
+- TODO:  Describe any other major packages or directories
+
+### Moonshine-IDE
+
+Repository:  https://github.com/Moonshine-IDE/Moonshine-IDE
+
+Purpose:  Integration and templates.
+
+Major Packages and Classs:
+- Domino converter:  [VisualEditorViewer#getMxmlCode()](https://github.com/Moonshine-IDE/Moonshine-IDE/blob/0ef50f9236d4a3d2f296a3b3f729aa0022ba17a9/ide/MoonshineDESKTOPevolved/src/actionScripts/plugins/ui/editor/VisualEditorViewer.as#L409) will identify projects and files, and perform Domino conversions based on the project and file types.
+- Royale converter:  [This line](https://github.com/Moonshine-IDE/Moonshine-IDE/blob/86af3b9a00dd79900ba5be7b0cf8505690f53bad/ide/MoonshineDESKTOPevolved/src/actionScripts/plugins/as3project/CreateProject.as#L989)  will convert the current open Domino Visual Editor project to a Royale project.
+- TODO:  Describe any other major packages or directories
+
+
+
+##  Implementation Guidelines
+
+### Flex Visual Editor
+
+This is obsolete, but we will add documentation if we revisit this later.
+
+### PrimeFaces Visual Editor
+
+Primary Issue: [#165](https://github.com/Moonshine-IDE/Moonshine-IDE/issues/165)
+
+Primary Branches: None Active
+
+Components:
+- Template:  TODO
+- Mockup Controls:  TODO
+- Converter:  TODO
+
+#### How to add a new control
+
+TODO:  guidelines on what classes need to be added and where to add a new control to the mockup
+
+#### How to add a new language
+
+TODO:  guidelines on where to start when adding support for a new output language.  We can keep this as a high-level, theoretical framework for now.
+
+
+### Domino Visual Editor
+
+Primary Issues
+- [Royale](https://github.com/Moonshine-IDE/Moonshine-IDE/issues/675)
+- [Domino](https://github.com/Moonshine-IDE/Moonshine-IDE/issues/646)
+
+Major Branches:
+- Royale:  `features/issue_675_royale_generate_domino_visual_editor`
+    - [Moonshine-IDE](https://github.com/Moonshine-IDE/Moonshine-IDE/tree/features/issue_675_royale_generate_domino_visual_editor)
+    - TODO:  MockupVisualEditor
+    - TODO:  VisualEditorConverterLib
+- Domino:  `features/issue_646_ve_notes_domino_support_fresh` (CLOSED)
+    - [Moonshine-IDE](https://github.com/Moonshine-IDE/Moonshine-IDE/tree/features/issue_646_ve_notes_domino_support_fresh)
+    - TODO:  MockupVisualEditor
+    - TODO:  VisualEditorConverterLib
+
+Components:
+- Template:  TODO
+- Mockup Controls:  TODO
+- Converter:  TODO
+
+#### How to add a new control
+
+TODO:  guidelines on what classes need to be added and where to add a new control to the mockup
+
+#### How to add a new language
+
+TODO:  guidelines on where to start when adding support for a new output language.  We can keep this as a high-level, theoretical framework for now.
