@@ -21,6 +21,7 @@ Major Classes and Packages:
 - [Components](https://github.com/Moonshine-IDE/VisualEditorConverterLib/tree/master/src/components)
     - [Domino components](https://github.com/Moonshine-IDE/VisualEditorConverterLib/tree/master/src/components/domino)
 - [Converters](https://github.com/Moonshine-IDE/VisualEditorConverterLib/tree/master/src/converter)
+- [DominoConverter](https://github.com/Moonshine-IDE/VisualEditorConverterLib/blob/60dc2fc1ac2baeb383a3c684f1b2bab21482b84d/src/converter/DominoConverter.as)
 - TODO:  Describe any other major packages or directories
 
 ### MockupVisualEditor
@@ -30,7 +31,20 @@ Repository:  https://github.com/Moonshine-IDE/MockupVisualEditor
 Purpose:  Implement the mockup editor UI.
 
 Major Packages and Classes:
-- TODO:  Describe any other major packages or directories
+surfaceComponents class: work for visual components in the visual editor.
+propertyEditors class: work for the property of the visual components.
+
+- [Domino](https://github.com/Moonshine-IDE/MockupVisualEditor/tree/master/src/view/domino)
+    - [Domino surfaceComponents components](https://github.com/Moonshine-IDE/MockupVisualEditor/tree/master/src/view/domino/surfaceComponents/components)
+    - [Domino propertyEditors for components](https://github.com/Moonshine-IDE/MockupVisualEditor/tree/master/src/view/domino/propertyEditors)
+- [Flex](https://github.com/Moonshine-IDE/MockupVisualEditor/tree/master/src/view/flex)
+    - [Flex surfaceComponents components](https://github.com/Moonshine-IDE/MockupVisualEditor/tree/master/src/view/flex/surfaceComponents)
+    - [Flex propertyEditors components](https://github.com/Moonshine-IDE/MockupVisualEditor/tree/master/src/view/flex/propertyEditors)
+- [PrimeFaces](https://github.com/Moonshine-IDE/MockupVisualEditor/tree/master/src/view/primeFaces)
+    - [PrimeFaces surfaceComponents components](https://github.com/Moonshine-IDE/MockupVisualEditor/tree/master/src/view/primeFaces/surfaceComponents)
+    - [PrimeFaces propertyEditors components](https://github.com/Moonshine-IDE/MockupVisualEditor/tree/master/src/view/primeFaces/propertyEditors)
+
+TODO:  Describe any other major packages or directories
 
 ### Moonshine-IDE
 
