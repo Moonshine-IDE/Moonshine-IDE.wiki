@@ -33,6 +33,7 @@ Purpose:  Implement the mockup editor UI.
 Major Packages and Classes:
 
 surfaceComponents class: work for visual components in the visual editor.
+
 propertyEditors class: work for the property of the visual components.
 
 - [Domino](https://github.com/Moonshine-IDE/MockupVisualEditor/tree/master/src/view/domino)
