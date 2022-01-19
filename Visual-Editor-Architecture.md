@@ -7,7 +7,7 @@ There are currently three different versions of the Visual Editor.  We would lik
 - PrimeFaces Visual Editor ([#165](https://github.com/Moonshine-IDE/Moonshine-IDE/issues/165)).  This was intended to be the main framework, which would be used for different languages.  Currently this only supports PrimeFaces
 - Domino Visual Editor - This has new components that are based on the components in HCL Domino Designer.   For now, this is independent of the PrimeFaces Visual Editor components.  The following languages are supported for output:
     - [Domino](https://github.com/Moonshine-IDE/Moonshine-IDE/issues/646) - Generate a Domino database.  Only forms are supported currently:
-    - [Royale](https://github.com/Moonshine-IDE/Moonshine-IDE/issues/675) - Generate a Royale UI application.  This will require a backend implementation.
+    - [Apache Royale](https://github.com/Moonshine-IDE/Moonshine-IDE/issues/675) - Generate an Apache Royale UI application.  This will require a backend implementation.
 
 ## Repository Overview
 
@@ -56,7 +56,7 @@ Purpose:  Integration and templates.
 
 Major Packages and Classs:
 - Domino converter:  [VisualEditorViewer#getMxmlCode()](https://github.com/Moonshine-IDE/Moonshine-IDE/blob/0ef50f9236d4a3d2f296a3b3f729aa0022ba17a9/ide/MoonshineDESKTOPevolved/src/actionScripts/plugins/ui/editor/VisualEditorViewer.as#L409) will identify projects and files, and perform Domino conversions based on the project and file types.
-- Royale converter:  [This line](https://github.com/Moonshine-IDE/Moonshine-IDE/blob/86af3b9a00dd79900ba5be7b0cf8505690f53bad/ide/MoonshineDESKTOPevolved/src/actionScripts/plugins/as3project/CreateProject.as#L989)  will convert the current open Domino Visual Editor project to a Royale project.
+- Apache Royale converter:  [This line](https://github.com/Moonshine-IDE/Moonshine-IDE/blob/86af3b9a00dd79900ba5be7b0cf8505690f53bad/ide/MoonshineDESKTOPevolved/src/actionScripts/plugins/as3project/CreateProject.as#L989)  will convert the current open Domino Visual Editor project to an Apache Royale project.
 - TODO:  Describe any other major packages or directories
 
 
@@ -90,11 +90,11 @@ TODO:  guidelines on where to start when adding support for a new output languag
 ### Domino Visual Editor
 
 Primary Issues
-- [Royale](https://github.com/Moonshine-IDE/Moonshine-IDE/issues/675)
+- [Apache Royale](https://github.com/Moonshine-IDE/Moonshine-IDE/issues/675)
 - [Domino](https://github.com/Moonshine-IDE/Moonshine-IDE/issues/646)
 
 Major Branches:
-- Royale:  `features/issue_675_royale_generate_domino_visual_editor`
+- Apache Royale:  `features/issue_675_royale_generate_domino_visual_editor`
     - [Moonshine-IDE](https://github.com/Moonshine-IDE/Moonshine-IDE/tree/features/issue_675_royale_generate_domino_visual_editor)
     - TODO:  MockupVisualEditor
     - TODO:  VisualEditorConverterLib
