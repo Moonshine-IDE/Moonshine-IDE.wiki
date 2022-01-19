@@ -11,6 +11,7 @@
 - [Link Related Projects with moonshine dependencies.xml](Link-Related-Projects-with-moonshine-dependencies.xml)
 - [Moonshine IDE release steps](Moonshine-IDE-release-steps)
 - [Domino Visual Editor - Getting Started](Domino-Visual-Editor---Getting-Started)
+- [Visual Editor Architecture](Visual-Editor-Architecture)
 
 ## Discussion
 - [Git Integration Guidelines](Git-Integration-Guidelines)
