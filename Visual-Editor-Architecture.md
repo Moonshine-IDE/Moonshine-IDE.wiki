@@ -117,10 +117,8 @@ Components:
               a) Moonshine IDE call [toRoyaleCode()](https://github.com/Moonshine-IDE/MockupVisualEditor/blob/1d01e7a4f15072fd03d7da380d5c99e9977a7ae7/src/view/EditingSurface.mxml#L208) from EditingSurface.mxml of MockupVisualEditor project.
               b) EditingSurface.mxml call the [toRoyaleCode()](https://github.com/Moonshine-IDE/MockupVisualEditor/blob/1d01e7a4f15072fd03d7da380d5c99e9977a7ae7/src/utils/EditingSurfaceWriter.as#L233) from EditingSurfaceWriter.as
                  - This method is important , it will get the mainContainer from [getRoyaleContainer()](https://github.com/Moonshine-IDE/MockupVisualEditor/blob/1d01e7a4f15072fd03d7da380d5c99e9977a7ae7/src/utils/MainApplicationCodeUtils.as#L294), then starting convert all UI components from the opened domino Visual Editor project. 
-
-                 - [Traverse domino UI components and get the Royale xml return](https://github.com/Moonshine-IDE/MockupVisualEditor/blob/1d01e7a4f15072fd03d7da380d5c99e9977a7ae7/src/utils/EditingSurfaceWriter.as#L271).
-
-                 - [Write the JS function for data provider](https://github.com/Moonshine-IDE/MockupVisualEditor/blob/1d01e7a4f15072fd03d7da380d5c99e9977a7ae7/src/utils/EditingSurfaceWriter.as#L289)
+              c) [Traverse domino UI components and get the Royale xml return](https://github.com/Moonshine-IDE/MockupVisualEditor/blob/1d01e7a4f15072fd03d7da380d5c99e9977a7ae7/src/utils/EditingSurfaceWriter.as#L271).
+              d) [Write the JS function for data provider](https://github.com/Moonshine-IDE/MockupVisualEditor/blob/1d01e7a4f15072fd03d7da380d5c99e9977a7ae7/src/utils/EditingSurfaceWriter.as#L289)
                   
 
 #### How to add a new control
