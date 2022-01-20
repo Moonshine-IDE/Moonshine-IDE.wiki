@@ -96,17 +96,30 @@ Primary Issues
 Major Branches:
 - Apache Royale:  `features/issue_675_royale_generate_domino_visual_editor`
     - [Moonshine-IDE](https://github.com/Moonshine-IDE/Moonshine-IDE/tree/features/issue_675_royale_generate_domino_visual_editor)
-    - TODO:  MockupVisualEditor
-    - TODO:  VisualEditorConverterLib
+    - [MockupVisualEditor](https://github.com/Moonshine-IDE/MockupVisualEditor/tree/features/issue_675_royale_generate_domino_visual_editor)
+    - [VisualEditorConverterLib](https://github.com/Moonshine-IDE/VisualEditorConverterLib/tree/features/issue_675_royale_generate_domino_visual_editor)
 - Domino:  `features/issue_646_ve_notes_domino_support_fresh` (CLOSED)
     - [Moonshine-IDE](https://github.com/Moonshine-IDE/Moonshine-IDE/tree/features/issue_646_ve_notes_domino_support_fresh)
     - TODO:  MockupVisualEditor
     - TODO:  VisualEditorConverterLib
 
 Components:
-- Template:  TODO
+- Template:  
+    - [Royale Template](https://github.com/Moonshine-IDE/Moonshine-IDE/tree/features/issue_675_royale_generate_domino_visual_editor/ide/MoonshineSharedCore/src/elements/templates/projects/Apache%20Royale%20Project%20REST)
+    - [Domino Template]:TODO
 - Mockup Controls:  TODO
-- Converter:  TODO
+- Converter:  
+    - Royale Convert
+      1. Trigger: Royale convert will trigger from menu(Project->Generate Apache Royale Project) , it will check all project that already open from the Visual Editor surface. if it is a Domino Visual project, it will convert it to a Royale Project.
+      2. convert details:
+          - convert starting code:[edit.visualEditor.editingSurface.toRoyaleCode(pvo.projectName,edit.visualEditor.editingSurface](https://github.com/Moonshine-IDE/Moonshine-IDE/blob/4363a2a14cfb8623d07937c0d2d12ad3fa7b7ccf/ide/MoonshineDESKTOPevolved/src/actionScripts/plugins/as3project/CreateProject.as#L989)
+          - convert flow:  
+              a) Moonshine IDE call [toRoyaleCode()](https://github.com/Moonshine-IDE/MockupVisualEditor/blob/1d01e7a4f15072fd03d7da380d5c99e9977a7ae7/src/view/EditingSurface.mxml#L208) from EditingSurface.mxml of MockupVisualEditor project.
+              b) EditingSurface.mxml call the [toRoyaleCode()](https://github.com/Moonshine-IDE/MockupVisualEditor/blob/1d01e7a4f15072fd03d7da380d5c99e9977a7ae7/src/utils/EditingSurfaceWriter.as#L233) from EditingSurfaceWriter.as
+                 This method is important , it will get the mainContainer from [getRoyaleContainer()](https://github.com/Moonshine-IDE/MockupVisualEditor/blob/1d01e7a4f15072fd03d7da380d5c99e9977a7ae7/src/utils/MainApplicationCodeUtils.as#L294), then starting convert all UI components from the opened domino Visual Editor project. 
+                 [Traverse domino UI components and get the Royale xml return](https://github.com/Moonshine-IDE/MockupVisualEditor/blob/1d01e7a4f15072fd03d7da380d5c99e9977a7ae7/src/utils/EditingSurfaceWriter.as#L271).
+                 [Write the JS function for data provider](https://github.com/Moonshine-IDE/MockupVisualEditor/blob/1d01e7a4f15072fd03d7da380d5c99e9977a7ae7/src/utils/EditingSurfaceWriter.as#L289)
+                  
 
 #### How to add a new control
 
