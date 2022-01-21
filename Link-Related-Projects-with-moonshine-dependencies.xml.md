@@ -41,7 +41,7 @@ dependencies | An ordered list of the <dependency> entries to display to the use
 
 Tag | Purpose | Style suggestions
 ----|---------|------------------
-label | A label for the repository.  Moonshine will append the repository URL. | Use the name of thecorresponding project.  Prefix a keyword (like "Dependency:  " or "Example:  " to identify the general purpose (this may be moved to a separate tag in the future.
+label | A label for the repository.  Moonshine will append the repository URL. | Use the name of the corresponding project.  Prefix a keyword (like "Dependency:  " or "Example:  " to identify the general purpose (this may be moved to a separate tag in the future.
 repo-type | The type of the repository.  "git" or "svn" |
 url | The URL to use to clone/checkout the repository | Exclude the trailing .git for brevity
 description | A more detailed description of the purpose of this entry | Explain why the user would want this repository.  Keep this brief, probably no more than one sentence.
