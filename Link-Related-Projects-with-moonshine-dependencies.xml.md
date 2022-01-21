@@ -12,6 +12,7 @@ The structure of moonshine-dependencies.xml looks like this:
 <root>
     <label>Moonshine-IDE Dependencies</label>
     <description>All other repositories required to build Moonshine-IDE</description>
+    <dependenciesVersion>1.0.0</dependenciesVersion>
     <dependencies>
         <dependency>
             <label>Dependency:  Moonshine-SDK-Installer</label>
@@ -32,6 +33,7 @@ Tag | Purpose | Style suggestions
 ----|---------|------------------
 label | A label for the repository list.  The repository URL will be appended in Manage Repositories | This should contain the name of the project and a word or two to describe the general purpose of the list.
 description | A more detailed description of the purpose of this list | Keep this brief, probably no more than one sentence.
+dependenciesVersion | The format version for moonshine-dependencies.xml.  The format and version will update as we add support for more features.
 dependencies | An ordered list of the <dependency> entries to display to the user | Use the ordering to make logical groupings of the entries
 
 
