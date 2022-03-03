@@ -107,4 +107,4 @@ Some libraries may be missing on your system when you try to run `haxe build.hxm
 
 1. Extract the archive's contents.
 
-1. Find the _bin_ and _bundled-debugger_ folders in the archive, and copy them to _ide/MoonshineSharedCore/src/elements/swf-debug-adapter_.
+1. Copy the contents of the _extension_ folder from the archive to _ide/MoonshineSharedCore/src/elements/swf-debug-adapter_.
