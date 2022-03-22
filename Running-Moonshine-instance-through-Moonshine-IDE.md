@@ -39,14 +39,14 @@ You also have the Moonshine-IDE source downloaded from its GitHub web-site. Moon
 To support macOS sandbox/restrictions Moonshine-IDE uses separate API to handle file-system, and acts differently by above options set. In case of running Moonshine instance through Moonshine-IDE in sandbox environment, we need to have those special handlers removed (when run) because they can't run in sandbox environment through a sandbox application, which is Moonshine-IDE
 
 6. Go to **Paths**
-7. Make sure all the pre-defined dependency paths are correct by a green tick next to them. If any needs to fix based on your downloaded locations, please do fix
-8. When done click on the "Click to Add" button under **Libraries** head 
-9. In opening file-browse dialog locate the file `Moonshine-IDE/ide/MoonshineDESKTOPevolved/libs/AwayBuilderLib.swc` and select to _Open_
-10. **Save** the settings
-11. Having the MoonshineDESKTOPevolved project selected in sidebar, press CMD+Shift+R (on macOS) or Ctrl+Shift+R (on Windows) to open file-search dialog
-12. Type or search for `MoonshineDESKTOP-app.xml`
-13. Once found double-click the file to open in editor
-14. Scroll down to bottom and comment-out this line `<extensions><extensionID>karar.santanu.SecurityScopeBookmark</extensionID></extensions>`
-15. Save the file and we're ready to run
-16. Go to `Project -> Build & Run` from top-down menu
+7. Make sure all the pre-defined dependency paths are correct by a green tick next to them. If any needs to fix based on your downloaded locations, please do fix and **Save** the settings
+8. Having the MoonshineDESKTOPevolved project selected in sidebar, press CMD+Shift+R (on macOS) or Ctrl+Shift+R (on Windows) to open file-search dialog
+9. Type or search for `MoonshineDESKTOP-app.xml`
+10. Once found double-click the file to open in editor
+11. Scroll down to bottom and comment-out this line `<extensions><extensionID>karar.santanu.SecurityScopeBookmark</extensionID></extensions>` and save the file
+12. Open **MoonshineSharedCore** project in the IDE's sidebar
+13. Having the MoonshineSharedCore project selected in sidebar, press CMD+Shift+R (on macOS) or Ctrl+Shift+R (on Windows) to open file-search dialog
+14. Type or search for `InstallConfig.xml` and double-click the file to open in editor
+15. Replace `$isAppStoreVersion` with `false` and save the file
+16. Having the MoonshineDESKTOPevolved project selected in sidebar, go to `Project -> Build & Run` from top-down menu
 17. You should see some activities in Moonshine console at bottom and eventually a new Moonshine instance should start
