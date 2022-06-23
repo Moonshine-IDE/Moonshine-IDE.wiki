@@ -12,6 +12,7 @@
 - [Moonshine IDE release steps](Moonshine-IDE-release-steps)
 - [Domino Visual Editor - Getting Started](Domino-Visual-Editor---Getting-Started)
 - [Visual Editor Architecture](Visual-Editor-Architecture)
+- [Generating Royale Applications for Domino Databases](https://github.com/Moonshine-IDE/Moonshine-IDE/wiki/Generating-Royale-Applications-for-Domino-Databases)
 
 ## Discussion
 - [Git Integration Guidelines](Git-Integration-Guidelines)
