@@ -25,6 +25,12 @@ For this case, we want to quickly mockup and create a new Domino application wit
 3. [Generate Java CRUD agents](#java-agents) based on the project
 4. [Generate a Royale application](#royale-application) based on the project
 
+The planned workflow will be something like this:
+1. The user designs some forms with Form Builder
+2. The user generates and tests and interface from From Builder.  The individual components can be generated and tested separately if desired.
+3. The user updates and regenerates the interface to add fields or forms they missed.  They can repeat this process until they are satisfied with the basic database.
+4. Once they are satisfied with the database, the user can start manually modifying Royale interface, agents, and database for their specialized needs (hidden fields, custom actions, etc).  Form Builder is designed for one-way generation, so it will overwrite any changes by the user.  We may allow limited options for additional generation in the future.
+
 
 ## Components
 
