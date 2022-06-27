@@ -14,6 +14,8 @@ For this case, we want to take an existing Domino database and quickly make the 
 1. [Generate a Domino Visual Editor project for an existing Domino database](#domino-visual-editor) using [NSF Converter](#nsf-converter)
 2. [Generate Java CRUD agents](#java-agents) based on the project.*  
 3. [Generate a Royale application](#royale-application) based on the project.  See [this issue](https://github.com/Moonshine-IDE/NSFConverterPortalProject/).  
+4. The user can tweak the database configuration and generate the projects again as desired
+5. Once they are satisfied with the database, the user can start manually modifying Royale interface, agents, and database for their specialized needs (hidden fields, custom actions, etc).  If they want to rerun the above steps, their modifications will *not* be preserved (but they could be manually copied).  The generated projects will serve as examples when writing additional code.
 
 
 ### Creating a New Database
