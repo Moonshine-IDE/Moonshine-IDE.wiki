@@ -34,11 +34,9 @@ The planned workflow will be something like this:
 
 ## Components
 
-Here is a diagram of how the different components work together.
+Here is a diagram of how the different components work together.  The components will be explained in more detail below.
 
-TODO:  image
-
-TODO:  explanation
+![2022_06_22__Generate_CRUD_Interface](https://user-images.githubusercontent.com/24532731/176034013-6b983a6c-bd36-40b5-ba19-85f4124b3970.png)
 
 ### NSF Converter
 
