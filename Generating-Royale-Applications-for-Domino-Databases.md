@@ -40,9 +40,21 @@ Here is a diagram of how the different components work together.  The components
 
 ### NSF Converter
 
-See [NSFConverterPortalProject](https://github.com/Moonshine-IDE/NSFConverterPortalProject/).
+As the first step of the [Converting an Existing Database](#converting-an-existing-database) use case, we need to convert an existing Domino database into a [Domino Visual Editor](#domino-visual-editor) project.  We do this with [NSFConverterPortalProject](https://github.com/Moonshine-IDE/NSFConverterPortalProject/).
 
-TODO:  fill in more details, especially for interactions with Moonshine
+NSFConverter is designed to run inside a Vagrant instance.  The user can access the web interface to convert a database.  The expected inputs are:
+- Selected NSF:  The database to convert
+- Selected XML:  This was originally a configuration file from Structure4Notes to provide additional design information for the database.  This is not currently used for NSFConverter.
+
+The user is expected to create a local copy of their database to test.  The recommended settings are:
+- The database should be design-only copy (not required)
+- The database must not locally encrypted
+- The ACL must grant at least Designer access to the -Default- entry
+- The database design must not be hidden.
+
+NSFConverter will actually generate XML format that does not exactly match the Monshine format.  When opening in Moonshine, these files will be automatically converted to the Moonshine format.
+
+We also intend to add functionality to [convert the database](https://github.com/Moonshine-IDE/NSFConverterPortalProject/issues/13) in Moonshine using [Vagrant-REST-Interface](https://github.com/Moonshine-IDE/REST-Interface).
 
 ### Domino Visual Editor
 
