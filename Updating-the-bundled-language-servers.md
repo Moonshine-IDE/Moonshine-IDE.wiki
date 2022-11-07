@@ -57,6 +57,7 @@ Copy _ide/MoonshineSharedCore/src/elements/jdt-language-server/plugins/moonshine
 
     The _jdt-language-server_ folder should contain the following sub-folders:
 
+    - _bin_
     - _config_win_
     - _config_mac_
     - _config_linux_
