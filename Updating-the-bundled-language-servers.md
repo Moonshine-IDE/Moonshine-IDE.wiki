@@ -68,4 +68,4 @@ Copy _ide/MoonshineSharedCore/src/elements/jdt-language-server/plugins/moonshine
 
 1. Copy _moonshine-jdt.jar_ back to its original location.
 
-1. In a text editor, open the _bin/jdtls.py_ script from the language server. Look near the end of this file for the list of command line options used to launch the language server with the Java executable. In Moonshine's `JavaLanguageServerManager` class, update the options before `-jar`, if they have changed.
+1. In a text editor, open the _bin/jdtls.py_ script from the language server. Look near the end of this file for the list of command line options used to launch the language server with the Java executable. In Moonshine's `JavaLanguageServerManager` class, update the options before `-cp`, if they have changed (_bin/jdtls.py_ uses `-jar`, but we use `-cp` to avoid some issues with discovering a file name that changes between versions).
