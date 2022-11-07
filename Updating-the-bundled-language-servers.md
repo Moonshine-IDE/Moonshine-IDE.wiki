@@ -63,3 +63,5 @@ Moonshine IDE implements the [language server protocol](https://microsoft.github
     - _config_ss_linux_
     - _features_
     - _plugins_
+
+1. Open the _bin/jdtls.py_ script from the language server, and look for the list of command line options used the launch the language server. Update the options used in `JavaLanguageServerManager` before `-jar`, if they have changed.
