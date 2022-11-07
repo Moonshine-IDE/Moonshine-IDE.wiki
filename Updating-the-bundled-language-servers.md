@@ -45,6 +45,8 @@ Moonshine IDE implements the [language server protocol](https://microsoft.github
 
 ## Java
 
+Copy _ide/MoonshineSharedCore/src/elements/jdt-language-server/plugins/moonshine-jdt_ somewhere temporarily.
+
 1. Delete the contents of _ide/MoonshineSharedCore/src/elements/jdt-language-server_ to remove the old version of the language server.
 
 1. [Download](https://download.eclipse.org/jdtls/milestones/) a new milestone from the Eclipse website:
@@ -64,4 +66,6 @@ Moonshine IDE implements the [language server protocol](https://microsoft.github
     - _features_
     - _plugins_
 
-1. Open the _bin/jdtls.py_ script from the language server, and look for the list of command line options used the launch the language server. Update the options used in `JavaLanguageServerManager` before `-jar`, if they have changed.
+1. Copy _moonshine-jdt.jar_ back to its original location.
+
+1. In a text editor, open the _bin/jdtls.py_ script from the language server. Look near the end of this file for the list of command line options used to launch the language server with the Java executable. In Moonshine's `JavaLanguageServerManager` class, update the options before `-jar`, if they have changed.
