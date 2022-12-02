@@ -1,6 +1,8 @@
-# Summary for Generating Royale Applications for Domino Databases
+# Summary
 
 We have been working for a while on Domino Visual Editor, Form Builder, and NSFConverterPortalProject for a while, but there was some confusion in the last Moonshine meeting about how all these pieces will work together.
+
+**NOTE:  This page is focused more for the design of this feature.  For instructions on using it yourself, check [this page](https://github.com/Moonshine-IDE/Moonshine-IDE/wiki/Generate-Apache-Royale-Application-with-Agent-Backend).**
 
 
 ## Use Cases
