@@ -10,9 +10,13 @@
 - [Running Moonshine instance through Moonshine IDE](Running-Moonshine-instance-through-Moonshine-IDE)
 - [Link Related Projects with moonshine dependencies.xml](Link-Related-Projects-with-moonshine-dependencies.xml)
 - [Moonshine IDE release steps](Moonshine-IDE-release-steps)
+
+## Visual Editor
+
 - [Domino Visual Editor - Getting Started](Domino-Visual-Editor---Getting-Started)
 - [Visual Editor Architecture](Visual-Editor-Architecture)
-- [Generating Royale Applications for Domino Databases](https://github.com/Moonshine-IDE/Moonshine-IDE/wiki/Generating-Royale-Applications-for-Domino-Databases)
+- [Generate Apache Royale Application with Agent Backend](https://github.com/Moonshine-IDE/Moonshine-IDE/wiki/Generate-Apache-Royale-Application-with-Agent-Backend)
+    - [Design Details](https://github.com/Moonshine-IDE/Moonshine-IDE/wiki/Design-Details:--Generating-Royale-Applications-for-Domino-Databases)
 
 ## Discussion
 - [Git Integration Guidelines](Git-Integration-Guidelines)
