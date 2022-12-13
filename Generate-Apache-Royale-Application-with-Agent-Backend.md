@@ -24,7 +24,11 @@ Optional:
 See the DominoVagrant wiki for instructions on connecting to the server.
 
 
-If you get a cross-certificate error after recreating the instance, clear the old cross-certificate:
+If you get a cross-certificate error like this after recreating the instance:
+
+![image](https://user-images.githubusercontent.com/24532731/207382353-663c7ccd-4d15-468c-b9a0-93ef50a0b717.png)
+
+Then clear the old cross-certificate:
 1. File > Application > Open and open names.nsf on the local server
 2. Click the Advanced link at the bottom and open the Certificates view
 3. Expand Notes Cross Certificates, then the local username.
