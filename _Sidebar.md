@@ -10,6 +10,7 @@
 - [Running Moonshine instance through Moonshine IDE](Running-Moonshine-instance-through-Moonshine-IDE)
 - [Link Related Projects with moonshine dependencies.xml](Link-Related-Projects-with-moonshine-dependencies.xml)
 - [Moonshine IDE release steps](Moonshine-IDE-release-steps)
+- [Settings Directories](https://github.com/Moonshine-IDE/Moonshine-IDE/wiki/Moonshine-Settings-Directories)
 
 ## Visual Editor
 
