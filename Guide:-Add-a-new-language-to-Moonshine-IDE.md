@@ -1,5 +1,3 @@
-# Add a new language to Moonshine IDE
-
 The purpose of this document is to explain to a Moonshine IDE contributor how to add a new programming language to Moonshine IDE, including displaying syntax, adding a new project type, and launching a language server for code intelligence.
 
 This is not a trivial set of tasks, so expect this document to be long and complex. Additionally, it may not necessarily be written in an order where someone can follow along step by step. For best understanding, read the document in its entirety at least once before starting implementation. Be ready to refer back to it frequently, and expect to jump around a bit to recall all of the necessary details. 
@@ -18,14 +16,13 @@ Adding a new language to Moonshine IDE involves creating one or more _plugins_. 
 
 Generally, each language has at least three plugins:
 
-- [_Syntax_](#syntax-plugin): manages highlighting keywords and other language constants with different colors in the editor.
-- [_Project_](#project-plugin): manages opening, saving, and configuring projects for the language. There's also a section for [project file formats](#project-file-format).
-- [_Language server_](#language-server-plugin): manages launching and communicating with the _language server_ for a language, which provides code intelligence features, such as completion, hover documentation, function signature help, and more.
+- [_Syntax plugin_](#syntax-plugin): manages highlighting keywords and other language constants with different colors in the editor.
+- [_Project plugin_](#project-plugin): manages opening, saving, and configuring projects for the language. There's also a related section for a [project file format](#project-file-format).
+- [_Language server plugin_](#language-server-plugin): manages launching and communicating with the _language server_ for a language, which provides code intelligence features, such as completion, hover documentation, function signature help, and more.
 
 For languages that need to be compiled, a fourth plugin may be necessary:
 
-- [_Build_](#build-plugin): manages compiling, cleaning, and other build tasks.
-
+- [_Build plugin_](#build-plugin): manages compiling, cleaning, and other build tasks.
 
 As the introduction to this document warns, there are some other features currently handled in legacy code that is currently shared by all languages, instead of being cleanly separated into the each language's own plugins.
 
@@ -47,7 +44,7 @@ A language's syntax plugin allows an editor to display the language's keywords a
 Most languages can extend `LineParser` as a base class. Some more complex languages (such as those based on XML that include blocks with other languages, such as HTML and JS, or MXML and AS3) may need to extend `ContextSwitchLineParser` instead. 
 
 ```haxe
-class HaxeLineParser extends LineParser {
+class XYZLineParser extends LineParser {
     public function new() {
         super();
     }
@@ -555,7 +552,6 @@ If Moonshine exposes a free-form field for more advanced options, it is common t
 
 A project plugin adds a project type to Moonshine for the new language.
 
-- Requires a 
 - Extend `ProjectVO` for the new project type.
 - Choose a file extension, like _.javaproj_, _.hxproj_, etc.
 - Create a project importer and exporter. (see classes like `JavaImporter` and `JavaExporter`)
@@ -680,7 +676,7 @@ The `IProjectTypePlugin` interface has two more methods for opening directories 
 
 The `testProjectDirectory()` method determines if the directory contains a project. Typically, this involves checking for an _.xyzproj_ Moonshine project file. Depending on the language, it might also check for other types of files. For instance, _pom.xml_ or _build.gradle_ is necessary for Java projects.
 
-```haxe
+```as3
 public function testProjectDirectory(dir:FileLocation):FileLocation
 {
     return XYZImporter.test(dir);
@@ -806,7 +802,7 @@ override public function deactivate():void
 
 The `clearOutput()` method comes from a superclass, and it clears the output of Moonshine's console.
 
-The `start()` method comes from a superclass, and it runs a command in a terminal.
+The `start()` method comes from a superclass, and it runs a command in a terminal. You don't need to run a command. You could simply delete files in a particular directory using OpenFL's `File` class, if that's more appropriate for your language. Be sure to check that the output directory is separate from your project/source directory, though. You don't want to delete the entire project accidentally!
 
 ```as3   
 private function buildDebugHandler(event:Event):void
@@ -823,7 +819,18 @@ private function buildDebugHandler(event:Event):void
 }
 ```
 
-## ProjectMenuTypes
+Implementations of `buildReleaseHandler` and `cleanHandler` will be similar.
+
+`buildAndRunHandler` and `buildAndDebugHandler` are more complex, and some state needs to be saved until after the compilation completes. This can be done in an override of `onNativeProcessExit`, originally defined in the superclass.
+
+```as3
+override protected function onNativeProcessExit(event:NativeProcessExitEvent):void
+{
+    super.onNativeProcessExit(event);
+}
+```
+
+## Project Menu Types
 
 >  **Warning:** `ProjectMenuTypes` provides a central source of constants for all project types (all languages). This is one of the places where Moonshine still needs a bit of refactoring to decouple this functionality into separate plugins for each language.
 
