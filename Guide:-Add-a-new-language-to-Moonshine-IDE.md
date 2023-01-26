@@ -35,11 +35,9 @@ As the introduction to this document warns, there are some other features curren
 
 A language's syntax plugin allows an editor to display the language's keywords and other syntax highlighted in different colors.
 
-- The [Moonshine-IDE repo](https://github.com/Moonshine-IDE/Moonshine-IDE) includes a number of syntax plugins in [_ide/MoonshineSharedCore/src/actionScripts/plugin/syntax_](https://github.com/Moonshine-IDE/Moonshine-IDE/tree/master/ide/MoonshineSharedCore/src/actionScripts/plugin/syntax).
-- Create an implementation of `ILineParser` for the language.
-    - The [moonshine-feathersui-text-editor repo](https://github.com/Moonshine-IDE/moonshine-feathersui-text-editor) includes a number of line parsers in [_src/moonshine/editor/text/syntax/parser_](https://github.com/Moonshine-IDE/moonshine-feathersui-text-editor/tree/master/src/moonshine/editor/text/syntax/parser).
-
 ### Line parser
+
+- The [moonshine-feathersui-text-editor repo](https://github.com/Moonshine-IDE/moonshine-feathersui-text-editor) includes a number of line parsers in [_src/moonshine/editor/text/syntax/parser_](https://github.com/Moonshine-IDE/moonshine-feathersui-text-editor/tree/master/src/moonshine/editor/text/syntax/parser).
 
 Most languages can extend `LineParser` as a base class. Some more complex languages (such as those based on XML that include blocks with other languages, such as HTML and JS, or MXML and AS3) may need to extend `ContextSwitchLineParser` instead. 
 
@@ -113,9 +111,9 @@ The integer keys are one of the constants we defined previously. The values are 
 
 ### Syntax format builder
 
-Next, create a syntax format builder for the language. It will maps syntax identified by the `ILineParser` to `TextFormat` objects that are used by the `TextEditor` for coloring/styling.
+- The [moonshine-feathersui-text-editor repo](https://github.com/Moonshine-IDE/moonshine-feathersui-text-editor) includes a number of syntax format builders in [_src/moonshine/editor/text/syntax/format_](https://github.com/Moonshine-IDE/moonshine-feathersui-text-editor/tree/master/src/moonshine/editor/text/syntax/format)
 
-[Examples](https://github.com/Moonshine-IDE/moonshine-feathersui-text-editor/tree/master/src/moonshine/editor/text/syntax/format)
+Next, create a syntax format builder for the language. It will maps syntax identified by the `ILineParser` to `TextFormat` objects that are used by the `TextEditor` for coloring/styling.
 
 ```haxe
 class XYZSyntaxFormatBuilder {
@@ -146,6 +144,7 @@ class XYZSyntaxFormatBuilder {
         return format;
     }
 }
+```
 
 The `setColorSettings()` and `setFontSettings()` methods are used to pass in `SyntaxColorSettings` and `SyntaxFontSettings`, respectively. These are used to provide information needed to create the `TextFormat` objects.
 
@@ -171,6 +170,8 @@ formats.set(XYZLineParser.XYZ_CLASS_KEYWORD, getTextFormat(_colorSettings.typeKe
 ```
 
 ### Syntax plugin implementation
+
+- The [Moonshine-IDE repo](https://github.com/Moonshine-IDE/Moonshine-IDE) includes a number of syntax plugins in [_ide/MoonshineSharedCore/src/actionScripts/plugin/syntax_](https://github.com/Moonshine-IDE/Moonshine-IDE/tree/master/ide/MoonshineSharedCore/src/actionScripts/plugin/syntax).
 
 The syntax plugin should extend `PluginBase`
 
@@ -591,6 +592,7 @@ override public function deactivate():void
     super.deactivate();
     dispatcher.removeEventListener(NewProjectEvent.CREATE_NEW_PROJECT, createNewProjectHandler);
 }
+```
 
 
 ```as3
