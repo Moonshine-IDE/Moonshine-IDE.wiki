@@ -568,18 +568,82 @@ If Moonshine exposes a free-form field for more advanced options, it is common t
 </project>
 ```
 
+Reading and writing this file format is done by `XYZImporter` and `XYZExporter` classes. The XML is parsed by the importer to populate the `XYZProjectVO`. The `XYZProjectVO` is serialized by the exporter into XML.
+
+See the existing importers and exporters for details:
+
+### Java
+
+- [`JavaImporter`](https://github.com/Moonshine-IDE/Moonshine-IDE/tree/master/ide/MoonshineSharedCore/src/actionScripts/plugin/java/javaproject/importer/JavaImporter.as)
+- [`JavaExporter`](https://github.com/Moonshine-IDE/Moonshine-IDE/tree/master/ide/MoonshineSharedCore/src/actionScripts/plugin/java/javaproject/exporter/JavaExporter.as)
+
+### Haxe
+
+- [`HaxeImporter`](https://github.com/Moonshine-IDE/Moonshine-IDE/tree/master/ide/MoonshineSharedCore/src/actionScripts/plugin/haxe/hxproject/importer/HaxeImporter.as)
+- [`HaxeExporter`](https://github.com/Moonshine-IDE/Moonshine-IDE/tree/master/ide/MoonshineSharedCore/src/actionScripts/plugin/haxe/hxproject/exporter/HaxeExporter.as)
+
+### Grails
+
+- [`GrailsImporter`](https://github.com/Moonshine-IDE/Moonshine-IDE/tree/master/ide/MoonshineSharedCore/src/actionScripts/plugin/groovy/grailsproject/importer/GrailsImporter.as)
+- [`GrailsExporter`](https://github.com/Moonshine-IDE/Moonshine-IDE/tree/master/ide/MoonshineSharedCore/src/actionScripts/plugin/groovy/grailsproject/exporter/GrailsExporter.as)
+
 ## Project plugin
 
 A project plugin adds a project type to Moonshine for the new language.
 
-- Extend `ProjectVO` for the new project type.
-- Choose a file extension, like _.javaproj_, _.hxproj_, etc.
-- Create a project importer and exporter. (see classes like `JavaImporter` and `JavaExporter`)
+Extend `LanguageServerProjectVO` for the new project type, if the project will have a language server. Otherwise, extend `ProjectVO`.
 
-- Add a create project GUI (see `CreateJavaProject`, `CreateHaxeProject`, for examples)
+```actionscript
+package actionScripts.plugin.xyz.xyzproject
+{
+    public XYZProjectVO extends LanguageServerProjectVO
+    {
+        public function XYZProjectVO(folder:FileLocation, projectName:String = null, updateToTreeView:Boolean = true) 
+        {
+            super(folder, projectName, updateToTreeView);
+        }
+    }
+}
+```
 
-- The project plugin should extend `PluginBase` and implement `IProjectTypePlugin`.
+When the user right-clicks a project in the file view and chooses Settings, Moonshine will generate a page of settings for the project. The items in this settings list come from the project's `getSettings()` override.
 
+
+```actionscript
+override public function getSettings():Vector.<SettingsWrapper>
+{
+    var settings:Vector.<SettingsWrapper> = Vector.<SettingsWrapper>([
+        new SettingsWrapper("Paths",
+            new <ISetting>[
+                // add project settings here
+            ]
+        )
+    ]);
+    return settings;
+}
+```
+
+When the user saves the project's settings, Moonshine calls the project's `saveSettings()` override. This should export the project (write the _.xyzproj_ file).
+
+```actionscript
+override public function saveSettings():void
+{
+    XYZExporter.export(this);
+}
+```
+
+When the user deletes a project from the file view, Moonshine calls the `getProjectFilesToDelete()` override.
+
+```actionscript
+override public function getProjectFilesToDelete():Array
+{
+    var filesList:Array = [];
+    // add project files to delete here
+    return filesList;
+}
+```
+
+The project plugin should extend `PluginBase` and implement `IProjectTypePlugin`.
 
 ```actionscript
 package actionScripts.plugin.xyz.xyzproject
@@ -643,7 +707,13 @@ private function canCreateProject(event:NewProjectEvent):Boolean
 }
 ```
 
-- Add a new type to ProjectMenuTypes for the language. (This is a place where Moonshine still needs some refactoring)
+`CreateXYZProject` will be a new class that displays a GUI with settings for creating a new project, such as the project's name and parent directory path. See the existing classes for details:
+
+- [`CreateJavaProject`](https://github.com/Moonshine-IDE/Moonshine-IDE/tree/master/ide/MoonshineSharedCore/src/actionScripts/plugin/java/javaproject/CreateJavaProject.as)
+- [`CreateHaxeProject`](https://github.com/Moonshine-IDE/Moonshine-IDE/tree/master/ide/MoonshineSharedCore/src/actionScripts/plugin/haxe/hxproject/CreateHaxeProject.as)
+- [`CreateGrailsProject`](https://github.com/Moonshine-IDE/Moonshine-IDE/tree/master/ide/MoonshineSharedCore/src/actionScripts/plugin/groovy/grailsproject/CreateGrailsProject.as)
+
+Add a new type to ProjectMenuTypes for the language. (This is a place where Moonshine still needs some refactoring)
 
 ```actionscript
 public static const XYZ:String = "XYZ";
@@ -723,8 +793,6 @@ public function parseProject(projectFolder:FileLocation, projectName:String = nu
     return XYZImporter.parse(projectFolder, projectName, settingsFileLocation);
 }
 ```
-
-The `XYZImporter` class contains the actual implementations of this logic.
 
 ## Language server plugin
 
