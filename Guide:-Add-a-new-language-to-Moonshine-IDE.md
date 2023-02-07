@@ -1,8 +1,10 @@
-The purpose of this document is to explain to a Moonshine IDE contributor how to add a new programming language to Moonshine IDE, including displaying syntax, adding a new project type, and launching a language server for code intelligence.
+# Add a new language to Moonshine IDE
+
+The purpose of this document is to explain to a Moonshine IDE contributor how to add a new programming language to Moonshine IDE, including displaying syntax, adding a new project type, launching a language server for code intelligence, and running a compiler or other command line tools.
 
 This is not a trivial set of tasks, so expect this document to be long and complex. Additionally, it may not necessarily be written in an order where someone can follow along step by step. For best understanding, read the document in its entirety at least once before starting implementation. Be ready to refer back to it frequently, and expect to jump around a bit to recall all of the necessary details. 
 
-inally, it is also worth remembering that every language has its own unique features and quirks, so there are likely to be important things that this document will not cover for a particular language that may not be implemented for other languages yet. In other words, expect a certain amount of new development where this document simply cannot guide you.
+Finally, it is also worth remembering that every language has its own unique features and quirks, so there are likely to be important requirements for a particular language that this document may not cover because it's not particularly relevant to other languages. In other words, expect a certain amount of new development where this document simply cannot guide you.
 
 ## Notes
 
@@ -12,13 +14,13 @@ inally, it is also worth remembering that every language has its own unique feat
 
 ## Plugins
 
-Adding a new language to Moonshine IDE involves creating one or more _plugins_. Moonshine IDE supports organizing code into plugins to make it possible to add new features and languages while keeping parts of the code separated and organized in a way that makes the whole IDE easier to maintain for contributors.
+Adding a new language to Moonshine IDE involves creating one or more _plugins_. Moonshine IDE supports organizing code into plugins to make it possible to add new features and languages while keeping parts of the code separated and organized in a way that makes the whole IDE easier to maintain for all contributors.
 
 Generally, each language has at least three plugins:
 
 - [_Syntax plugin_](#syntax-plugin): manages highlighting keywords and other language constants with different colors in the editor.
-- [_Project plugin_](#project-plugin): manages opening, saving, and configuring projects for the language. There's also a related section for a [project file format](#project-file-format).
-- [_Language server plugin_](#language-server-plugin): manages launching and communicating with the _language server_ for a language, which provides code intelligence features, such as completion, hover documentation, function signature help, and more.
+- [_Project plugin_](#project-plugin): manages opening, saving, and configuring project settings for the language. There's also a related section for specifying [the file format for a new project type](#project-file-format).
+- [_Language server plugin_](#language-server-plugin): manages launching and communicating with the language's _language server_. A language server provides code intelligence features, such as completion, hover documentation, function signature help, goto definition, and more.
 
 For languages that need to be compiled, a fourth plugin may be necessary:
 
@@ -29,7 +31,7 @@ As the introduction to this document warns, there are some other features curren
 - [_File templates_](#file-templates) and [_project templates_](#project-templates) are handled by `TemplatingPlugin` for all languages, which uses `TemplatingHelper` and `ProjectTemplateType`.
 - `UtilsCore.setProjectMenuType()` checks the `ProjectVO` subclass at runtime to return a `ProjectMenuTypes` constant. This is used to determine which menu items to display in the **Project** menu.
 - `IFlexCoreBridge.getWindowsMenu()` uses `ProjectMenuTypes` to determine if certain menu items should be enabled or disabled.
-- `CreateProject` uses `ProjectMenuTypes`.
+- `CreateProject` also uses `ProjectMenuTypes`.
 
 ## Syntax plugin
 
@@ -39,7 +41,7 @@ A language's syntax plugin allows an editor to display the language's keywords a
 
 - The [moonshine-feathersui-text-editor repo](https://github.com/Moonshine-IDE/moonshine-feathersui-text-editor) includes a number of line parsers in [_src/moonshine/editor/text/syntax/parser_](https://github.com/Moonshine-IDE/moonshine-feathersui-text-editor/tree/master/src/moonshine/editor/text/syntax/parser).
 
-Most languages can extend `LineParser` as a base class. Some more complex languages (such as those based on XML that include blocks with other languages, such as HTML and JS, or MXML and AS3) may need to extend `ContextSwitchLineParser` instead. 
+Most languages can extend `LineParser` as a base class. Some more complex languages (types of markup that contains scripts, for instance — such as HTML and JS, or MXML and AS3) may need to extend `ContextSwitchLineParser` instead. 
 
 ```haxe
 class XYZLineParser extends LineParser {
@@ -49,7 +51,7 @@ class XYZLineParser extends LineParser {
 }
 ```
 
-Define constants for various types of syntax, such as strings, keywords, comments, or regular expressions. Each type of syntax should have a unique integer value that is greater than 0 (0 is reserved). Every language's syntax is different, of course, so the number of constants, and their meanings, will vary from language to language. Additionally, the integer constant used for one language's type of syntax isn't necessarily the same as the integer constant for similar syntax. In other words, ust because comments are `0x3` in the example below doesn't mean that they must always be `0x3` for every language.
+In the line parser, define constants for various types of syntax, such as strings, keywords, comments, or regular expressions. Each type of syntax should have a unique integer value that is greater than 0 (the value of 0 is reserved). Every language's syntax is different, of course, so the number of constants, and their meanings, will vary from language to language. Additionally, the integer constant used for one language's type of syntax isn't necessarily the same as the integer constant for similar syntax. In other words, line comments are `0x3` in the example below, but that doesn't mean that they must always be `0x3` for every language.
 
 ```haxe
 public static final XYZ_CODE:Int = 0x1;
@@ -62,17 +64,17 @@ public static final XYZ_FUNCTION_KEYWORD:Int = 0x7;
 public static final XYZ_CLASS_KEYWORD:Int = 0x8;
 ```
 
-There should be at least one fallback constant for code that receives no special highlighting. That will be used by default. In the code above, it is `XYZ_CODE`. In the constructor, it should be passed to `_defaultContext` and `context` member variables. The `_defaultContext` is the fallback value when no syntax matches, while `context` is the initial context when a file is first parsed (which is allowed to be different from the default).
+There should be at least one fallback constant for code that receives no special highlighting. In the code above, this constant is named `XYZ_CODE`, and it has the value of `0x1`. In the constructor, it should be passed to the `_defaultContext` and `context` member variables. The `_defaultContext` is the fallback value when no syntax matches, while `context` is the initial context when the parser initially begins work on a new file (The initial context is allowed to be different from the default, but it is often the same).
 
-A line parser uses regular expressions to identify language syntax, such as keywords, comments, strings, numeric values, etc.
+A line parser uses regular expressions to identify language syntax, such as keywords, comments, strings, numeric values, etc. These are stored in member variables, which are assigned in the constructor.
 
-The `wordBoundaries` member variable is used to identify where to split the code into separate words. Usually, this value is good for most languages, but you may need to tweak it, depending on the punctuation used by your language:
+The `wordBoundaries` member variable is used to determine where to split the code into separate words. Usually, the regular expression in the example below will work well for most languages, but it may need some tweaking, depending on the punctuation used by the language for operators and other language syntax:
 
 ```haxe
 wordBoundaries = ~/([\s,(){}\[\]\-+*%\/="'~!&|<>?:;.]+)/;
 ```
 
-The `patterns` member variable defines regular expressions used to identify specific types of syntax (not including keywords, which are defined separately).
+The `patterns` member variable defines regular expressions used to identify specific types of syntax, such as strings and comments. It does not include keywords, which are defined separately.
 
 ```haxe
 patterns = [
@@ -85,7 +87,7 @@ patterns = [
 ];
 ```
 
-Some patterns may not end until an end pattern is reached, for things such as strings or multiline comments.
+Some patterns may continue indefinitely until an end pattern is recognized, and these should be included in the `endPatterns` member variable.
 
 ```haxe
 endPatterns = [
@@ -107,13 +109,15 @@ keywords = [
 ];
 ```
 
-The integer keys are one of the constants we defined previously. The values are arrays string keywords.
+The integer keys are one of the constants that were defined previously. The values are arrays string keywords.
+
+By using a map, certain keywords can be given different colors than other keywords. If all keywords should have the same formatting, then this map is certainly allowed to contain one key-value pair only.
 
 ### Syntax format builder
 
 - The [moonshine-feathersui-text-editor repo](https://github.com/Moonshine-IDE/moonshine-feathersui-text-editor) includes a number of syntax format builders in [_src/moonshine/editor/text/syntax/format_](https://github.com/Moonshine-IDE/moonshine-feathersui-text-editor/tree/master/src/moonshine/editor/text/syntax/format)
 
-Next, create a syntax format builder for the language. It will maps syntax identified by the `ILineParser` to `TextFormat` objects that are used by the `TextEditor` for coloring/styling.
+Next, create a syntax format builder for the language. It will map syntax identified by the `ILineParser` to `TextFormat` objects that are used by the `TextEditor` component for coloring/styling code.
 
 ```haxe
 class XYZSyntaxFormatBuilder {
@@ -146,17 +150,17 @@ class XYZSyntaxFormatBuilder {
 }
 ```
 
-The `setColorSettings()` and `setFontSettings()` methods are used to pass in `SyntaxColorSettings` and `SyntaxFontSettings`, respectively. These are used to provide information needed to create the `TextFormat` objects.
+The `setColorSettings()` and `setFontSettings()` methods are used to pass in instances of the `SyntaxColorSettings` and `SyntaxFontSettings` classes, respectively. These are used to provide colors and font styles needed to create the `TextFormat` objects.
 
 Inside the `build()` method, create mappings between `ILineParser` constants and `TextFormat` instances.
 
-The first constant is 0, which is reserved by the text editor for marking things invalid. If there's a bug in the line parser, this one way to detect it. The `SyntaxColorSettings` object has an `invalidColor` field that is usually red or another bright color that contrasts well with the other colors.
+The first constant is 0, which is reserved by the text editor for marking syntax as unrecognized, or otherwise invalid. If there's a bug in the line parser, this is a good way to detect the issue. The `SyntaxColorSettings` object has an `invalidColor` field that is usually red or another bright color that contrasts well with the other colors.
 
 ```haxe
 formats.set(0 /* default, parser fault */, getTextFormat(_colorSettings.invalidColor));
 ```
 
-For the rest of the formats, the constants from `XYZLineParser` are used, along with the built-in `SyntaxColorSettings` color values. If none of the color values feel like an exact match, use whichever seems most appropriate. You might consider requesting a new field.
+For the rest of the formats, the constants from `XYZLineParser` are used, along with the built-in `SyntaxColorSettings` color values. If none of the color values feel like an exact match, use whichever one seems most appropriate. If none are even remotely close enough, consider opening a feature request to add a new field to `SyntaxColorSettings`.
 
 ```haxe
 formats.set(XYZLineParser.XYZ_CODE, getTextFormat(_colorSettings.foregroundColor));
@@ -173,9 +177,9 @@ formats.set(XYZLineParser.XYZ_CLASS_KEYWORD, getTextFormat(_colorSettings.typeKe
 
 - The [Moonshine-IDE repo](https://github.com/Moonshine-IDE/Moonshine-IDE) includes a number of syntax plugins in [_ide/MoonshineSharedCore/src/actionScripts/plugin/syntax_](https://github.com/Moonshine-IDE/Moonshine-IDE/tree/master/ide/MoonshineSharedCore/src/actionScripts/plugin/syntax).
 
-The syntax plugin should extend `PluginBase`
+The syntax plugin should extend `PluginBase`. A few getters should always be overridden when creating a new plugin.
 
-```as3
+```actionscript
 package actionScripts.plugin.syntax
 {
     import actionScripts.plugin.PluginBase;
@@ -183,13 +187,24 @@ package actionScripts.plugin.syntax
 
     public class XYZSyntaxPlugin extends PluginBase
     {
-        override public function get name():String          {return "XYZ Syntax Plugin";}
-        override public function get author():String        {return ConstantsCoreVO.MOONSHINE_IDE_LABEL + " Project Team";}
-        override public function get description():String   {return "Provides highlighting for XYZ.";}
+        override public function get name():String
+        {
+            return "XYZ Syntax Plugin";
+        }
+
+        override public function get author():String
+        {
+            return ConstantsCoreVO.MOONSHINE_IDE_LABEL + " Project Team";
+        }
+
+        override public function get description():String
+        {
+            return "Provides highlighting for XYZ.";
+        }
 
         public function XYZSyntaxPlugin()
         {
-
+            super();
         }
     }
 }
@@ -197,13 +212,13 @@ package actionScripts.plugin.syntax
 
 The syntax plugin should listen for a few events when it activates, and it should remove them when deactivated.
 
-- `EditorPluginEvent.EVENT_EDITOR_OPEN` is dispatched when any new editor is opened by Moonshine. Check its file extension to see if the syntax plugin should handle the new editor. It will apply font and color styles, and also "smart" editor features such as bracket identification, auto-closing character pairs, and strings to use for single and multiline comments (all of these features are optional, and some languages may not support one or more of them).
+- `EditorPluginEvent.EVENT_EDITOR_OPEN` is dispatched when any new editor is opened by Moonshine. Check its file extension to see if the syntax plugin should handle the new editor or ignore it. When the editor contains a file with the correct language, the plugin will apply font and color styles, and it will also initialize "smart" editor features such as bracket identification, auto-closing character pairs, and strings to use for single-line and multi-line comments (all of these features are optional, and some languages may not support one or more of them).
 
-- `TextEditorSettingsEvent.SYNTAX_COLOR_SCHEME_CHANGE` is dispatched when Moonshine changes its color scheme (such as light, dark, or monokai). When the color scheme changes, the syntax plugin should update the text editor's styles.
+- `TextEditorSettingsEvent.SYNTAX_COLOR_SCHEME_CHANGE` is dispatched when Moonshine changes its color scheme in the global settings (some of the built-in color schemes include light, dark, or monokai). When the color scheme changes, the syntax plugin should update the text editor's styles to match.
 
-- `TextEditorSettingsEvent.FONT_SIZE_CHANGE` is dispatched when Moonshine changes the editor font size. The syntax plugin should update the text editor's styles.
+- `TextEditorSettingsEvent.FONT_SIZE_CHANGE` is dispatched when Moonshine changes the editor font size. The syntax plugin should update the text editor's styles to match.
 
-```as3
+```actionscript
 override public function activate():void
 { 
     super.activate();
@@ -223,7 +238,7 @@ override public function deactivate():void
 
 The listener for `EditorPluginEvent.EVENT_EDITOR_OPEN` needs to check the file extension of the file open in the text editor to determine if it should apply syntax highlighting to the editor.
 
-```as3
+```actionscript
 private function handleEditorOpen(event:EditorPluginEvent):void
 {
     if (isExpectedType(event.fileExtension))
@@ -236,24 +251,24 @@ private function handleEditorOpen(event:EditorPluginEvent):void
 
 To implement the `isExpectedType()` method, a constant for the language's file extension will be needed.
 
-```as3
+```actionscript
 private static const FILE_EXTENSION_XYZ:String = "xyz";
 ```
 
 Then, the implementation of `isExpectedType()` checks if the file extension of the opened editor matches.
 
-```as3
+```actionscript
 private function isExpectedType(type:String):Boolean
 {
     return type == FILE_EXTENSION_XYZ;
 }
 ```
 
-Some languages may require multiple file extensions. Even if the language has only one file extension, it's a good idea to add `isExpectedType()` instead of using `if (type == FILE_EXTENSION_XYZ)`. This ensures a certain consistency among all syntax plugins, and it allows additional file extensions to be more easily added in the future, if necessary.
+Some languages may require multiple file extensions. Even if the language has only one file extension, it's a good idea to add `isExpectedType()` instead of using `if (type == FILE_EXTENSION_XYZ)`. This not only ensures a certain consistency among all of Moonshine's syntax plugins, but it also allows additional file extensions for a particular language to be more easily added in the future, if necessary.
 
 If the file extension matches, the `initializeTextEditor()` method is called. It may be implemented like this:
 
-```as3
+```actionscript
 private function initializeTextEditor(textEditor:TextEditor):void
 {
     var colorSettings:SyntaxColorSettings = getColorSettings();
@@ -267,11 +282,11 @@ private function initializeTextEditor(textEditor:TextEditor):void
 
 This not only applies syntax highlighting, but it also customizes other smart language features. Let's look at colors and fonts first. The `getColorSettings()` method returns the colors for the currently selected color scheme in Moonshine's settings. This is exactly the same in all syntax plugins (and probably should be refactored into a subclass or utility function).
 
-```as3
+```actionscript
 private function getColorSettings():SyntaxColorSettings
 {
     var colorSettings:SyntaxColorSettings;
-    switch(model.syntaxColorScheme)
+    switch (model.syntaxColorScheme)
     {
         case TextEditorPlugin.SYNTAX_COLOR_SCHEME_DARK:
             return SyntaxColorSettings.defaultDark();
@@ -285,7 +300,7 @@ private function getColorSettings():SyntaxColorSettings
 
 The `initializeTextEditor()` method passes the text editor and the `SyntaxColorSettings` created above to `applyFontAndSyntaxSettings()`.
 
-```as3
+```actionscript
 private function applyFontAndSyntaxSettings(textEditor:TextEditor, colorSettings:SyntaxColorSettings):void
 {
     var formatBuilder:XYZSyntaxFormatBuilder = new XYZSyntaxFormatBuilder();
@@ -297,13 +312,13 @@ private function applyFontAndSyntaxSettings(textEditor:TextEditor, colorSettings
 }
 ```
 
-This method uses the `XYZLineParser` and `XYZSyntaxFormatBuilder` created earlier.
+This method uses the `XYZLineParser` and `XYZSyntaxFormatBuilder` that were created earlier.
 
-In `initializeTextEditor()`, brackets, auto-closing pairs, and comments may be set to null, but generally, these values should be configured for each language, to enable useful smart features in Moonshine's text editor.
+In `initializeTextEditor()`, brackets, auto-closing pairs, and comments may be set to `null`, but generally, these values should be configured for each language, to enable useful smart features in Moonshine's text editor.
 
 For a typical C-style programming language, brackets will include `{}`, `[]`, and `()`, line comments will start with `//` and block comments will be surrounded by `/*` and `*/`. Auto-closing pairs will include all of the brackets, but also, any quotes used by the language (commonly, `"` and `'`). Some languages may have different ways to handle brackets, comments, and strings, so be sure to set these values appropriately.
 
-```as3
+```actionscript
 textEditor.brackets = [["{", "}"], ["[", "]"], ["(", ")"]];
 textEditor.autoClosingPairs = [
     new AutoClosingPair("{", "}"),
@@ -316,9 +331,9 @@ textEditor.lineComment = "//";
 textEditor.blockComment = ["/*", "*/"];
 ```
 
-Earlier, in `activate()`, we added listeners for `TextEditorSettingsEvent.SYNTAX_COLOR_SCHEME_CHANGE` and `TextEditorSettingsEvent.FONT_SIZE_CHANGE`. The listeners should be very similar for both:
+Earlier, in `activate()`, listeners were added for `TextEditorSettingsEvent.SYNTAX_COLOR_SCHEME_CHANGE` and `TextEditorSettingsEvent.FONT_SIZE_CHANGE`. The implementation of these listener methods should be very similar for both:
 
-```as3
+```actionscript
 private function handleSyntaxColorChange(event:TextEditorSettingsEvent):void
 {
     applyFontAndSyntaxSettingsToAll();
@@ -332,7 +347,7 @@ private function handleFontSizeChange(event:TextEditorSettingsEvent):void
 
 The `applyFontAndSyntaxSettingsToAll()` method should look like this:
 
-```as3
+```actionscript
 private function applyFontAndSyntaxSettingsToAll():void
 {
     var colorSettings:SyntaxColorSettings = getColorSettings();
@@ -352,7 +367,7 @@ private function applyFontAndSyntaxSettingsToAll():void
 }
 ```
 
-It loops through all of Moonshine's open editors, and if the editor's current file extension matches (by calling `isExpectedType()`, which we implemented above), then it calls `applySyntaxColorSettings()`, which we also implemented above.
+It loops through all of Moonshine's open editors, and if the editor's current file extension matches (by calling `isExpectedType()`, which was implemented previously), then it calls `applySyntaxColorSettings()`, which was also implemented previously.
 
 ## File Templates
 
@@ -381,8 +396,8 @@ $modifierA $modifierB class $fileName $extends $implements
 It contains several tokens that Moonshine IDE will replace when creating a concrete class, including:
 
 - `$packageName` is the package where the class is located. For instance, `com.example`.
-- `$imports` is a list of imports that should be added for subclasses or implemented interfaces.
-- `$modifierA`, `$modifierB`, and `$modifierC` (the last one isn't used in this template) is used for keywords that modify the class, such as `public` and `final` for Java. 
+- `$imports` is a list of imports that should be added for the superclass or any implemented interfaces.
+- `$modifierA`, `$modifierB`, and `$modifierC` (the last one isn't used in this template) are used for keywords that modify the class, such as `public` and `final` for Java. 
 - `$fileName` is the name of the file, without the extension. It is also used for the class name.
 - `$extends` will contain the `extends` keyword and the superclass, if there is a superclass.
 - `$implements` will contain the `implements` keyword and interfaces, if any were chosen by the user.
@@ -401,18 +416,18 @@ $modifierA interface $fileName $extends
 
 It's very similar, but fewer tokens are required.
 
-Every language has different syntax, so it is up to the reader to create appropriate templates for the language being added. However, since most OOP languages are very similar, it's often possible to copy and modify these templates to create _XYZ Class.xyz.template_ and _XYZ Interface.xyz.template_ using different syntax.
+Every language has different syntax, so it is up to the implementer to create appropriate templates for the language being added. However, since most OOP languages are very similar, it's often possible to copy and modify these templates to create _XYZ Class.xyz.template_ and _XYZ Interface.xyz.template_ using different syntax.
 
 In `TemplatingPlugin`, add member variables to store the file location of the file templates.
 
-```as3
+```actionscript
 private var templateXYZClass:FileLocation;
 private var templateXYZInterface:FileLocation;
 ```
 
 Then, in `TemplatingPlugin.readTemplates()`, assign those static variables:
 
-```as3
+```actionscript
 files = templatesDir.resolvePath("files/XYZ Class.hx.template");
 if (!files.fileBridge.isHidden && !files.fileBridge.isDirectory)
    templateXYZClass = files;
@@ -431,13 +446,13 @@ Copy the contents from _NewJavaFilePopup.mxml_ and replace references to `Java` 
 In `TemplatingPlugin`, add a member variable for the new file view:
 
 
-```as3
+```actionscript
 private var newXYZComponentPopup:NewXYZFilePopup;
 ```
 
 In `TemplatingPlugin.handleNewTemplateFile(), add one or more new cases for the new language.
 
-```as3
+```actionscript
 case "XYZ Class":
     openXYZTypeChoose(event, false);
     break;
@@ -448,7 +463,7 @@ case "XYZ Interface":
 
 Copy the entire `TemplatingPlugin.openJavaTypeChoose` and `TemplatingPlugin.handleJavaPopupClose` methods, and replace references to `Java` with the new language name, such as `XYZ`.
 
-In `TemplatingPlugin.onNewFileCreateRequest()`, you may need to customize how the package/module name in the new language is replaced.
+In `TemplatingPlugin.onNewFileCreateRequest()`, how the package/module name in the new language is replaced may need to be customized.
 
 ## Project Templates
 
@@ -462,13 +477,13 @@ In `TemplatingPlugin.onNewFileCreateRequest()`, you may need to customize how th
 
 Using the XML project file format designed for the new language, populate this file with sensible defaults. Values that need to be populated dynamically (such as the name of the project, or specific file paths, or any other configuration options available to the user) may include tokens starting with the `$` character as placeholders. Later, we'll create a view that Moonshine will display for the user to customize these values, and we'll write the code that populates the values of these tokens. As an example, AS3 and Haxe projects have a `$SourcePath` token that Moonshine populates with a specific path at the time of project creation.
 
-```
+```xml
 <classpaths>
   <class path="$SourcePath" />
 </classpaths>
 ```
 
-- Inside the project template directory, create a subdirectory for the project's primary classpath. For many languages, it might be called _src_, but some languages may have a different naming convention (we should aim to follow the convention that each particular language community prefers).
+- Inside the project template directory, create a subdirectory for the project's primary classpath. For many languages, it might be called _src_, but some languages may have a different naming convention (aim to follow the convention that each particular language community prefers).
 
 - Inside the classpath directory, create a file named _$ProjectName.xyz.template_. Replace _xyz_ with the appropriate file extension for source files in the new language. `$ProjectName` is another token that Moonshine typically uses. However, some languages may have different naming conventions for the main class or file. For instance, maybe it should always be called _Main.xyz_. That's fine. Again, the aim is to follow common naming conventions for each particular language. 
 
@@ -483,8 +498,9 @@ class $ProjectName
 }
 ```
 
-_XYZ Project.xml_
+In _src/elements/templates/projects_, create a file named _XYZ Project.xml_ and add the following content.
 
+```xml
 <?xml version="1.0" encoding="UTF-8" ?>
 <templates>
     <template displayHome="true">
@@ -495,8 +511,11 @@ _XYZ Project.xml_
         <description>Create a XYZ project.</description>
     </template>
 </templates>
+```
 
-_icons/XYZ Project.png_
+If there are multiple project templates for the language, add additional `<template>` sections.
+
+Next, in _src/elements/templates/projects/icons_, add a file named _XYZ Project.png_ containing an appropriate icon for the language. The icon should be a single color, like the other icons. Notice that _XYZ Project.png_ is referenced in the `<icon>` field above.
 
 ## Project File Format
 
@@ -504,7 +523,7 @@ Adding a new language to Moonshine involves creating a file format for the proje
 
 Moonshine IDE's existing project files are derived from from project files created by the FlashDevelop and HaxeDevelop editors. Generally, Moonshine IDE can open existing projects from these editors, but Moonshine may also extend these formats with additional fields that don't exist in the other editors.
 
-For a new language, The file extension should start with an abbreviation of the language (or the full name, if short enough) followed by _proj_. ActionScript 3.0 is typically abbreviated as AS3 and The Haxe file extension is _.hx_, so we get _.as3proj_ and _.hxproj_, respectively.
+For a new language, The file extension should start with an abbreviation of the language (or the full name, if short enough) followed by _proj_. ActionScript 3.0 is typically abbreviated as AS3 and The Haxe file extension is _.hx_, so these result in _.as3proj_ and _.hxproj_, respectively.
 
 These existing project files contain XML. Generally, when adding a new language, developers are encouraged to create a similar format to the existing project types, for consistency.
 
@@ -533,7 +552,7 @@ Most compilers allow developers to specify a directory containing source files f
 If Moonshine should expose compiler or linker options for the user to configure, include a `<build>` element. Each option should be exposed as an `<option>` element with the option name specified using an attribute, formatted in camel-case.
 
 Boolean values should use `True` and `False` with the first letter capitalized.
-Strings and numeric values need only be valid XML values. For instance, if a string contains &, it will become &amp;.
+Strings and numeric values need only be valid XML values. For instance, if a string contains the `&` character, it will be encoded as `&amp;`.
 
 If Moonshine exposes a free-form field for more advanced options, it is common to add a final `<option additional=""/>` element
 
@@ -562,7 +581,7 @@ A project plugin adds a project type to Moonshine for the new language.
 - The project plugin should extend `PluginBase` and implement `IProjectTypePlugin`.
 
 
-```as3
+```actionscript
 package actionScripts.plugin.xyz.xyzproject
 {
     import actionScripts.plugin.IProjectTypePlugin;
@@ -571,16 +590,27 @@ package actionScripts.plugin.xyz.xyzproject
 
     public class XYZProjectPlugin extends PluginBase implements IProjectTypePlugin
     {
-        override public function get name():String          { return "XYZ Project Plugin"; }
-        override public function get author():String        { return ConstantsCoreVO.MOONSHINE_IDE_LABEL + " Project Team"; }
-        override public function get description():String   { return "XYZ project importing, exporting & scaffolding."; }
+        override public function get name():String
+        {
+            return "XYZ Project Plugin";
+        }
+
+        override public function get author():String
+        {
+            return ConstantsCoreVO.MOONSHINE_IDE_LABEL + " Project Team";
+        }
+
+        override public function get description():String
+        {
+            return "XYZ project importing, exporting & scaffolding.";
+        }
     }
 }
 ```
 
 The project plugin should listen for at least one event, `NewProjectEvent.CREATE_NEW_PROJECT`.
 
-```as3
+```actionscript
 override public function activate():void
 {
     super.activate();
@@ -595,10 +625,10 @@ override public function deactivate():void
 ```
 
 
-```as3
+```actionscript
 private function createNewProjectHandler(event:NewProjectEvent):void
 {
-    if(!canCreateProject(event))
+    if (!canCreateProject(event))
     {
         return;
     }
@@ -613,9 +643,9 @@ private function canCreateProject(event:NewProjectEvent):Boolean
 }
 ```
 
-- Add a new type to ProjectMenuTypes for the language.
+- Add a new type to ProjectMenuTypes for the language. (This is a place where Moonshine still needs some refactoring)
 
-```as3
+```actionscript
 public static const XYZ:String = "XYZ";
 ```
 
@@ -625,7 +655,7 @@ In `TemplatingHelper.getTemplateMenuType()`, add the names of the file templates
 
 The `IProjectTypePlugin` interface requires as `projectClass` getter to return the languages `ProjectVO` subclass.
 
-```as3
+```actionscript
 public function get projectClass():Class
 {
     return XYZProjectVO;
@@ -634,16 +664,16 @@ public function get projectClass():Class
 
 The interface also requires a `getProjectMenuItems()` method. This populates the menu items in the **Project** menu in Moonshine's GUI.
 
-```as3
+```actionscript
 public function getProjectMenuItems(project:ProjectVO):Vector.<MenuItem>
 {
     return null;
 }
 ```
 
-In this case, it returns null. However, if you have a Build Plugin, you will return some `MenuItem` instances that dispatch events the build commands. Typically, these menu items trigger events like `XYZBuildEvent.BUILD_DEBUG`, `XYZBuildEvent.BUILD_RELEASE`, and `XYZBuildEvent.CLEAN`. It's also common to include `XYZBuildEvent.BUILD_AND_RUN`. A more complete implementation might look like this:
+In this case, it returns null. However, if the language has a Build Plugin, it will return some `MenuItem` instances that dispatch events for the build commands. Typically, these menu items trigger events like `XYZBuildEvent.BUILD_DEBUG`, `XYZBuildEvent.BUILD_RELEASE`, and `XYZBuildEvent.CLEAN`. It's also common to include `XYZBuildEvent.BUILD_AND_RUN`. A more complete implementation might look like this:
 
-```as3
+```actionscript
 private var _projectMenu:Vector.<MenuItem>;
 private var resourceManager:IResourceManager = ResourceManager.getInstance();
 
@@ -678,7 +708,7 @@ The `IProjectTypePlugin` interface has two more methods for opening directories 
 
 The `testProjectDirectory()` method determines if the directory contains a project. Typically, this involves checking for an _.xyzproj_ Moonshine project file. Depending on the language, it might also check for other types of files. For instance, _pom.xml_ or _build.gradle_ is necessary for Java projects.
 
-```as3
+```actionscript
 public function testProjectDirectory(dir:FileLocation):FileLocation
 {
     return XYZImporter.test(dir);
@@ -687,22 +717,24 @@ public function testProjectDirectory(dir:FileLocation):FileLocation
 
 If `testProjectDirectory()` returns a file, `parseProject()` is called with the directory, an optional name, and the path to the file returned by `testProjectDirectory()`.
 
-```as3
+```actionscript
 public function parseProject(projectFolder:FileLocation, projectName:String = null, settingsFileLocation:FileLocation = null):ProjectVO
 {
     return XYZImporter.parse(projectFolder, projectName, settingsFileLocation);
 }
 ```
 
-The `XYZImporter` class that you create contain the actual implementations of this logic.
+The `XYZImporter` class contains the actual implementations of this logic.
 
 ## Language server plugin
 
-A language server plugin launches a language server when a project for the new language is opened. It requires a project plugin to be implemented first.
+A language server plugin launches a language server when a project for the new language is opened. It requires a [project plugin](#project-plugin) to be implemented first.
+
+A language server is an external program that provides code intelligence for an editor or IDE, such as Moonshine. They typically implement features like completion, function signature help, documentation on mouse hover, goto definition, renaming symbols, and more.
 
 The language server plugin should extend the `PluginBase` class and implement the `ILanguageServerPlugin` interface.
 
-```as3
+```actionscript
 package actionScripts.plugins.xyz
 {
     import actionScripts.languageServer.ILanguageServerManager;
@@ -714,21 +746,43 @@ package actionScripts.plugins.xyz
 
     public class XYZLanguageServerPlugin extends PluginBase implements ILanguageServerPlugin
     {
-        override public function get name():String          {return "XYZ Language Server Plugin";}
-        override public function get author():String        {return ConstantsCoreVO.MOONSHINE_IDE_LABEL + " Project Team";}
-        override public function get description():String   {return "XYZ code intelligence provided by a language server";}
+        override public function get name():String
+        {
+            return "XYZ Language Server Plugin";
+        }
+
+        override public function get author():String
+        {
+            return ConstantsCoreVO.MOONSHINE_IDE_LABEL + " Project Team";
+        }
+
+        override public function get description():String
+        {
+            return "XYZ code intelligence provided by a language server";
+        }
+        
+        public function XYZLanguageServerPlugin()
+        {
+            super();
+        }
     }
 }
 ```
 
-```as3
+The `ILanguageServerPlugin` interface requires certain fields.
+
+The `languageServerProjectType` property returns the language's subclass of `ProjectVO`. This is used to determine which language server plugin should be associated with a particular project.
+
+```actionscript
 public function get languageServerProjectType():Class
 {
     return XYZProjectVO;
 }
 ```
 
-```as3
+The `createLanguageServerManager()` methods receives a `ProjectVO` (which is of type `XYZProject`) and returns an implementation of `ILanguageServerManager`, which will be implemented in the next section.
+
+```actionscript
 public function createLanguageServerManager(project:ProjectVO):ILanguageServerManager
 {
     return new XYZLanguageServerManager(XYZProjectVO(project));
@@ -740,14 +794,19 @@ The majority of the code will be in the `XYZLanguageServerManager` class.
 
 ### Language server manager
 
-The `XYZLanguageServerManager` should implement `ILanguageServerManager`. Generally, it can extend `ConsoleOutputter` to make it easier to write text to Moonshine's console.
+A language server manager launches the appropriate executable for the language server, and sets up a `LanguageClient` to handle communication with the language server.
 
-```as3
+Be sure to save or bookmark the [Language Server Protocol Specification](https://microsoft.github.io/language-server-protocol/specifications/specification-current), and familiarize yourself with the "Base Protocol" a bit. While the `LanguageClient` class implements most of the protocol, there are still places where you may need to customize it, such as listening for custom notifications, or sending custom initialization options.
+
+The `XYZLanguageServerManager` should implement `ILanguageServerManager`. Generally, it often also extends `ConsoleOutputter` to make it easier to write text to Moonshine's console.
+
+```actionscript
 package actionScripts.plugins.xyz
 {
     import actionScripts.languageServer.ILanguageServerManager;
     import actionScripts.plugin.console.ConsoleOutputter;
     import actionScripts.plugin.xyz.xyzproject.vo.XYZProjectVO;
+
     public class XYZLanguageServerManager extends ConsoleOutputter implements ILanguageServerManager
     {
         private static const LANGUAGE_ID:String = "xyz";
@@ -768,19 +827,413 @@ package actionScripts.plugins.xyz
 }
 ```
 
-To be honest, it's probably best to look at the other `ILanguageServerManager` implementations to see what's necessary.
+There's quite a lot of code that goes into implementing a language server in Moonshine, and it's probably a good idea to reference the other `ILanguageServerManager` implementations to get an idea of what is required. However, be aware that each implementation has its own unique differences, so be sure to compare the implementations from multiple servers before simply copying and pasting a section of code from one of them.
+
+- [`HaxeLanguageServerManager`](https://github.com/Moonshine-IDE/Moonshine-IDE/tree/master/ide/MoonshineDESKTOPevolved/src/actionScripts/plugins/haxe/HaxeLanguageServerManager.as)
+- [`JavaLanguageServerManager`](https://github.com/Moonshine-IDE/Moonshine-IDE/tree/master/ide/MoonshineDESKTOPevolved/src/actionScripts/plugins/java/JavaLanguageServerManager.as)
+- [`GroovyLanguageServerManager`](https://github.com/Moonshine-IDE/Moonshine-IDE/tree/master/ide/MoonshineDESKTOPevolved/src/actionScripts/plugins/groovy/GroovyLanguageServerManager.as)
+- [`AS3LanguageServerManager`](https://github.com/Moonshine-IDE/Moonshine-IDE/tree/master/ide/MoonshineDESKTOPevolved/src/actionScripts/plugins/actionscript/AS3LanguageServerManager.as)
+
+Be aware that this section may contain specific code for certain tasks, but more of a higher-level overview for others. This is the nature of each language server working a bit differently, even if they all conform to the protocol.
+
+Before starting the language server, there is usually a "bootstrapping" step. Typically, this involves checking if all required dependencies are configured in Moonshine's settings. If any are missing, the manager should display a message in Moonshine's console and open the relevant settings page.
+
+For instance, many servers require a runtime like Node.js or the Java Virtual Machine. This runtime will need to be configured in the settings, and it often needs to meet a minimum version requirement. At the time of this writing, the Java language server requires JDK 17 or newer (and this changes from time to time, so it's important to check when updating to a new version of the language server). This typically involves running a native process using a `-version` option to print to stdout. Moonshine parses the version string and compares to the minimum version. If the minimum version requirement isn't met, a message should be displayed in the console, which mentions the current version and the required version.
+
+Some language servers require all library dependencies to be installed before the language server will initialize correctly. You may need a multi-step bootstrapping step that also runs the appropriate command(s) in a terminal to handle installing all required libraries before attempting to start the language server.
+
+Before each part of the bootstrapping step, it's a good idea to display what's currently happening in Moonshine's status bar:
+
+```actionscript
+_dispatcher.dispatchEvent(new StatusBarEvent(
+    StatusBarEvent.LANGUAGE_SERVER_STATUS,
+    project.name, "Checking XYZ version...", false
+));
+```
+
+When bootstrapping is complete, clear the status:
+
+```actionscript
+_dispatcher.dispatchEvent(new StatusBarEvent(
+    StatusBarEvent.LANGUAGE_SERVER_STATUS,
+    project.name
+));
+```
+
+After bootstrapping, the native process for the language server should be launched. The command line options probably won't be the same as other language servers, so this means referencing the language server's documentation or examples to determine what's required.
+
+Additionally, reference the documentation or examples to determine if the language server requires a particular communication method (such as stdio or sockets), or how to force it to use a particular communication method.
+
+The language server protocol is not strictly tied to a particular communication method for transferring data. Many language servers communicate over stdio. Some require TCP sockets. These two are most common, but other methods may exist. Generally, Moonshine has traditionally tried to use stdio with all language servers that it bundles. If your language server is implemented in Node.js using [vscode-languageserver-node](https://github.com/microsoft/vscode-languageserver-node), then you may be able to specify that it should use stdio using the `--stdio` command line option. Something like this: `node server.js --stdio`. If your language server is implemented in Java or another runtime, then it probably requires a different method of configuration.
+
+Be sure to use `EnvironmentSetupUtils.getInstance().initCommandGenerationToSetLocalEnvironment()` any time that you start a native process to ensure that the correct environment variables are configured.
+
+Most likely, you will listen for a stderr event and an exit event from the native process.
+
+```actionscript
+_languageServerProcess.addEventListener(ProgressEvent.STANDARD_ERROR_DATA, languageServerProcess_standardErrorDataHandler);
+_languageServerProcess.addEventListener(NativeProcessExitEvent.EXIT, languageServerProcess_exitHandler);
+```
+
+Write the stderr text to the debug console using `trace()`. It's mostly useful for Moonshine contributors and generally isn't displayed to users.
+
+```actionscript
+private function languageServerProcess_standardErrorDataHandler(e:ProgressEvent):void
+{
+    var output:IDataInput = _languageServerProcess.standardError;
+    var data:String = output.readUTFBytes(output.bytesAvailable);
+    trace(data);
+}
+```
+
+The exit listener should clean up the native process (including shutting down the client, if it still exists):
+
+
+```actionscript
+private function languageServerProcess_exitHandler(e:NativeProcessExitEvent):void {
+    if(_languageClient)
+    {
+        //this should have already happened, but if the process exits
+        //abnormally, it might not have
+        _languageClient.shutdown();
+        
+        warning("XYZ language server exited unexpectedly. Close the " + project.name + " project and re-open it to enable code intelligence.");
+    }
+    _languageServerProcess.removeEventListener(ProgressEvent.STANDARD_ERROR_DATA, languageServerProcess_standardErrorDataHandler);
+    _languageServerProcess.removeEventListener(NativeProcessExitEvent.EXIT, languageServerProcess_exitHandler);
+    _languageServerProcess.exit();
+    _languageServerProcess = null;
+}
+```
+
+Later, we'll add some more code to the exit listener to handle shutdown timeouts and restarting the language server.
+
+> Moonshine usually includes a "wrapper" script/executable around the real language server. It prints the process ID to stdout before starting the real language server so that it can be tracked in Moonshine's Language Server Monitor view. It's probably easiest to skip implementing this wrapper until you have the real language server working directly.
+
+After starting the native process, create the `LanguageClient` to start communication.
+
+```actionscript
+_languageClient.addEventListener(Event.INIT, languageClient_initHandler);
+_languageClient.addEventListener(Event.CLOSE, languageClient_closeHandler);
+```
+
+A basic implementation of these listeners looks like this:
+
+```as3
+private function languageClient_initHandler(event:Event):void
+{
+    dispatchEvent(new Event(Event.INIT));
+}
+
+private function languageClient_closeHandler(event:Event):void
+{
+    dispatchEvent(new Event(Event.CLOSE));
+}
+```
+
+However, more code will often be required in these listeners.
+
+For the `Event.INIT` listener, the `workspace/didChangeConfiguration` notification may need to be sent for some language servers. See the Java language server for an example.
+
+The `Event.CLOSE` listener should also handle the case where the language server is being restarted. For instance, it may need to be restarted when an SDK path or some other setting changed. And if the language server is not being restarted, everything should be disposed.
+
+You should also listen for the following notifications from the language client:
+
+```actionscript
+_languageClient.addEventListener(LspNotificationEvent.PUBLISH_DIAGNOSTICS, languageClient_publishDiagnosticsHandler);
+_languageClient.addEventListener(LspNotificationEvent.REGISTER_CAPABILITY, languageClient_registerCapabilityHandler);
+_languageClient.addEventListener(LspNotificationEvent.UNREGISTER_CAPABILITY, languageClient_unregisterCapabilityHandler);
+_languageClient.addEventListener(LspNotificationEvent.LOG_MESSAGE, languageClient_logMessageHandler);
+_languageClient.addEventListener(LspNotificationEvent.SHOW_MESSAGE, languageClient_showMessageHandler);
+_languageClient.addEventListener(LspNotificationEvent.APPLY_EDIT, languageClient_applyEditHandler);
+```
+
+These notification listeners generally have the same implementation for all language servers:
+
+```actionscript
+private function languageClient_publishDiagnosticsHandler(event:LspNotificationEvent):void
+{
+    var params:PublishDiagnosticsParams = PublishDiagnosticsParams(event.params);
+    var uri:String = params.uri;
+    var diagnostics:Array = params.diagnostics;
+    _dispatcher.dispatchEvent(new DiagnosticsEvent(DiagnosticsEvent.EVENT_SHOW_DIAGNOSTICS, uri, project, diagnostics));
+}
+
+private function languageClient_registerCapabilityHandler(event:LspNotificationEvent):void
+{
+    var params:RegistrationParams = RegistrationParams(event.params);
+    var registrations:Array = params.registrations;
+    for each(var registration:Registration in registrations)
+    {
+        var method:String = registration.method;
+        switch(method)
+        {
+            case LanguageClient.METHOD_WORKSPACE__DID_CHANGE_WATCHED_FILES:
+                var registerOptions:Object = registration.registerOptions;
+                _watchedFiles[registration.id] = registerOptions.watchers.map(function(watcher:Object, index:int, source:Array):Object {
+                    return GlobPatterns.toRegExp(watcher.globPattern);
+                });
+                break;
+        }
+        _dispatcher.dispatchEvent(new ProjectEvent(ProjectEvent.LANGUAGE_SERVER_REGISTER_CAPABILITY, _project, method));
+    }
+}
+
+private function languageClient_unregisterCapabilityHandler(event:LspNotificationEvent):void
+{
+    var params:UnregistrationParams = UnregistrationParams(event.params);
+    var unregistrations:Array = params.unregistrations;
+    for each(var unregistration:Unregistration in unregistrations)
+    {
+        var method:String = unregistration.method;
+        switch(method)
+        {
+            case LanguageClient.METHOD_WORKSPACE__DID_CHANGE_WATCHED_FILES:
+                delete _watchedFiles[unregistration.id];
+                break;
+        }
+        _dispatcher.dispatchEvent(new ProjectEvent(ProjectEvent.LANGUAGE_SERVER_UNREGISTER_CAPABILITY, _project, method));
+    }
+}
+
+private function languageClient_logMessageHandler(event:LspNotificationEvent):void
+{
+    var params:LogMessageParams = LogMessageParams(event.params);
+    var message:String = params.message;
+    var type:int = params.type;
+    var eventType:String = null;
+    switch(type)
+    {
+        case 1: //error
+        {
+            eventType = ConsoleOutputEvent.TYPE_ERROR;
+            break;
+        }
+        default:
+        {
+            eventType = ConsoleOutputEvent.TYPE_INFO;
+        }
+    }
+    _dispatcher.dispatchEvent(
+        new ConsoleOutputEvent(ConsoleOutputEvent.CONSOLE_PRINT, message, false, false, eventType)
+    );
+    trace(message);
+}
+
+private function languageClient_showMessageHandler(event:LspNotificationEvent):void
+{
+    var params:ShowMessageParams = ShowMessageParams(event.params);
+    var message:String = params.message;
+    var type:int = params.type;
+    var eventType:String = null;
+    switch(type)
+    {
+        case 1: //error
+        {
+            eventType = ConsoleOutputEvent.TYPE_ERROR;
+            break;
+        }
+        default:
+        {
+            eventType = ConsoleOutputEvent.TYPE_INFO;
+        }
+    }
+    
+    Alert.show(message);
+}
+
+private function languageClient_applyEditHandler(event:LspNotificationEvent):void
+{
+    var params:Object = event.params;
+    var workspaceEdit:WorkspaceEdit = WorkspaceEdit(params.edit);
+    applyWorkspaceEdit(workspaceEdit)
+}
+```
+
+Add a cleanup method where those `LanguageClient` listeners are removed:
+
+```actionscript
+protected function cleanupLanguageClient():void
+{
+    if(!_languageClient)
+    {
+        return;
+    }
+    _languageClient.removeEventListener(Event.INIT, languageClient_initHandler);
+    _languageClient.removeEventListener(Event.CLOSE, languageClient_closeHandler);
+    _languageClient.removeEventListener(LspNotificationEvent.PUBLISH_DIAGNOSTICS, languageClient_publishDiagnosticsHandler);
+    _languageClient.removeEventListener(LspNotificationEvent.REGISTER_CAPABILITY, languageClient_registerCapabilityHandler);
+    _languageClient.removeEventListener(LspNotificationEvent.UNREGISTER_CAPABILITY, languageClient_unregisterCapabilityHandler);
+    _languageClient.removeEventListener(LspNotificationEvent.LOG_MESSAGE, languageClient_logMessageHandler);
+    _languageClient.removeEventListener(LspNotificationEvent.SHOW_MESSAGE, languageClient_showMessageHandler);
+    _languageClient.removeEventListener(LspNotificationEvent.APPLY_EDIT, languageClient_applyEditHandler);
+    _languageClient = null;
+}
+```
+
+Stopping the language server involves either informing the `LanguageClient` that it needs to shutdown. Or, if the language client hasn't yet been created or initialized, forcing the language server process to exit.
+
+When telling the `LanguageClient` to shutdown, add a timeout of 8 seconds. If the shutdown process doesn't complete in that time, force the language server process to exit instead. Otherwise, Moonshine might not be able to properly exit because it could wait indefinitely for misbehaving language servers to close.
+
+```actionscript
+private function shutdown():void
+{
+    if(!_languageClient || !_languageClient.initialized)
+    {
+        if (_languageClient)
+        {
+            cleanupLanguageClient();
+        }
+        if (_languageServerProcess)
+        {
+            _languageServerProcess.exit(true);
+        }
+        return;
+    }
+    _shutdownTimeoutID = setTimeout(shutdownTimeout, LANGUAGE_SERVER_SHUTDOWN_TIMEOUT);
+    _languageClient.shutdown();
+}
+
+private function shutdownTimeout():void
+{
+    _shutdownTimeoutID = uint.MAX_VALUE;
+    if (!_languageServerProcess) {
+        return;
+    }
+    var message:String = "Timed out while shutting down Java language server for project " + _project.name + ". Forcing process to exit.";
+    warning(message);
+    trace(message);
+    _languageClient = null;
+    _languageServerProcess.exit(true);
+}
+```
+
+When the language server process dispatches `NativeProcessExitEvent.EXIT`, be sure to clear the timeout.
+
+```actionscript
+private function languageServerProcess_exitHandler(e:NativeProcessExitEvent):void
+{
+    if (_shutdownTimeoutID != uint.MAX_VALUE) {
+        clearTimeout(_shutdownTimeoutID);
+        _shutdownTimeoutID = uint.MAX_VALUE;
+    }
+    // ... the rest of the exit code
+}
+```
+
+If the runtime or SDK path is changed in Moonshine's settings (or the project-specific settings) after the language server starts, the language server should be stopped and restarted.
+
+```actionscript
+private function restartLanguageServer():void
+{
+    if(_waitingToRestart)
+    {
+        //we'll just continue waiting
+        return;
+    }
+    _waitingToRestart = false;
+    if(_languageClient || _languageServerProcess)
+    {
+        _waitingToRestart = true;
+        shutdown();
+    }
+
+    if(!_waitingToRestart)
+    {
+        bootstrapThenStartNativeProcess();
+    }
+}
+```
+
+At the end of the `NativeProcessExitEvent.EXIT` listener, handle the `_waitingToRestart` flag:
+
+```actiopnscript
+if(_waitingToRestart)
+{
+    _waitingToRestart = false;
+    bootstrapThenStartNativeProcess();
+}
+```
 
 ## Build plugin
 
 A build plugin launches a compiler or other build tool. It requires a project plugin's `getProjectMenuItems()` to be implemented first, to expose the build events in the Moonshine user interface.
 
-- The build plugin should extend `ConsoleBuildPluginBase`.
-- Build plugins generally require settings. Usually, they need to provide the path to the compiler/build tooling. This requires implementing `ISettingsProvider`, which requires some methods, including `getSettingsList()` and `onSettingsClose().
-- Create an `Event` subclass that defines constants for building (example: `HaxeBuildPlugin`). Typically, these are `BUILD_DEBUG`, `BUILD_RELEASE`, `BUILD_AND_RUN` and `CLEAN`.
-- In an override of the `activate()` method, add listeners for the event constants. Also add a listener for `ProjectActionEvent.BUILD_AND_DEBUG`, if Moonshine has a debug adapter for the generated output.
-- In an override of the `deactivate()` method, remove the listeners for the same events added in `activate()`.
 
-```as3
+The build plugin should extend `ConsoleBuildPluginBase`. A few getters should always be overridden when creating a new plugin.
+
+```actionscript
+package actionScripts.plugins.xyz
+{
+    import actionScripts.plugins.build.ConsoleBuildPluginBase;
+    import actionScripts.plugin.settings.ISettingsProvider;
+
+    public class XYZBuildPlugin extends ConsoleBuildPluginBase implements ISettingsProvider
+    {
+        override public function get name():String
+        {
+            return "XYZ Build Setup";
+        }
+
+        override public function get author():String
+        {
+            return ConstantsCoreVO.MOONSHINE_IDE_LABEL + " Project Team";
+        }
+
+        override public function get description():String
+        {
+            return "XYZ Build Plugin.";
+        }
+
+        public function XYZBuildPlugin()
+        {
+            super();
+        }
+    }
+}
+```
+
+Build plugins generally require settings for things like SDK paths and other command line tooling. This requires implementing the `ISettingsProvider` interface, which requires some methods, including `getSettingsList()` and `onSettingsClose()`.
+
+```actionscript
+public function getSettingsList():Vector.<ISetting>
+{
+    onSettingsClose();
+
+    return new <ISetting>[
+        // settings go here
+    ];
+}
+
+override public function onSettingsClose():void
+{
+    // clean up settings
+}
+```
+
+Create an `Event` subclass that defines constants for building a project (example: `HaxeBuildPlugin`). Typically, these are `BUILD_DEBUG`, `BUILD_RELEASE`, `BUILD_AND_RUN` and `CLEAN`.
+
+
+```haxe
+package actionScripts.plugins.xyz.events;
+
+import openfl.events.Event;
+
+class XYZBuildEvent extends Event {
+	public static final BUILD_DEBUG:String = "xyzBuildDebug";
+	public static final BUILD_RELEASE:String = "xyzBuildRelease";
+	public static final BUILD_AND_RUN:String = "xyzBuildAndRun";
+	public static final CLEAN:String = "xyzClean";
+
+	public function new(type:String, bubbles:Bool = false, cancelable:Bool = false) {
+		super(type, bubbles, cancelable);
+	}
+}
+```
+
+In an override of the `activate()` method, add listeners for the event constants. Also add a listener for `ProjectActionEvent.BUILD_AND_DEBUG`, if Moonshine has a debug adapter for the generated output. Similarly, in an override of the `deactivate()` method, remove the listeners for the same events added in `activate()`.
+
+```actionscript
 override public function activate():void
 {
     super.activate();
@@ -802,11 +1255,9 @@ override public function deactivate():void
 }
 ```
 
-The `clearOutput()` method comes from a superclass, and it clears the output of Moonshine's console.
+An example of a `XYZBuildEvent.BUILD_DEBUG` listener appears below.
 
-The `start()` method comes from a superclass, and it runs a command in a terminal. You don't need to run a command. You could simply delete files in a particular directory using OpenFL's `File` class, if that's more appropriate for your language. Be sure to check that the output directory is separate from your project/source directory, though. You don't want to delete the entire project accidentally!
-
-```as3   
+```actionscript   
 private function buildDebugHandler(event:Event):void
 {
     var project:XYZProjectVO = model.activeProject as XYZProjectVO;
@@ -821,11 +1272,15 @@ private function buildDebugHandler(event:Event):void
 }
 ```
 
+The `clearOutput()` method comes from a superclass, and it clears the output of Moonshine's console.
+
+The `start()` method comes from a superclass, and it runs a command in a terminal. The plugin doesn't necessarily need to run a command in a terminal. To clean a project, it could simply delete files in a particular directory using OpenFL's `File` class, if that's more appropriate for the new language. However, when doing it this way, be sure to check that the output directory is separate from the project/source directory. Avoid deleting the entire project accidentally!
+
 Implementations of `buildReleaseHandler` and `cleanHandler` will be similar.
 
 `buildAndRunHandler` and `buildAndDebugHandler` are more complex, and some state needs to be saved until after the compilation completes. This can be done in an override of `onNativeProcessExit`, originally defined in the superclass.
 
-```as3
+```actionscript
 override protected function onNativeProcessExit(event:NativeProcessExitEvent):void
 {
     super.onNativeProcessExit(event);
@@ -838,13 +1293,13 @@ override protected function onNativeProcessExit(event:NativeProcessExitEvent):vo
 
 Add constant to `ProjectMenuTypes` for the project menu type.
 
-```as3
+```actionscript
 public static const XYZ:String = "xyz";
 ```
 
 Add `else if` for `XYZProjectVO` to `UtilsCore.setProjectMenuType()`
 
-```as3
+```actionscript
 else if (value is XYZProjectVO)
 {
     currentMenuType = ProjectMenuTypes.XYZ;
@@ -855,19 +1310,19 @@ In `IFlexCoreBridgeImp`, add `ProjectMenuTypes.XYZ` to the appropriate menu item
 
 In `CreateProject`, add a new private member variable named `isXYZProject`:
 
-```as3
+```actionscript
 private var isXYZProject:Boolean;
 ```
 
 In `CreateProject.setProjectType()`, set the default value of false at the start of the method.
 
-```as3
+```actionscript
 isXYZProject = false;
 ```
 
 Then, set it to true, if the template name matches a particular string (yes, this really should be refactored to avoid potential conflicts).
 
-```as3
+```actionscript
 else if (templateName.indexOf(ProjectTemplateType.XYZ) != -1)
 {
     isXYZProject = true;
