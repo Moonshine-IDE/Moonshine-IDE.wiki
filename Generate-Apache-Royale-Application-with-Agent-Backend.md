@@ -5,7 +5,7 @@
 These are the Domino
 - Vagrant
 - VirtualBox 
-- DominoVagrant instance based on the [latest repository](https://github.com/DominoVagrant/demo).  See more details below
+- A DominoVagrant instance, which is a Domino server running on a VirtualBox VM.  You can generate this using [Super.Human.Installer](https://superhumaninstaller.com/).  See more instructions below.
 
 Optional:
 - PENDING:  Setup [NSFConverterPortalProject](https://github.com/Moonshine-IDE/NSFConverterPortalProject/) (not yet public) instance - Required to convert existing Domino Database.
@@ -13,7 +13,18 @@ Optional:
 
 #### Setup DominoVagrant
 
-1. Clone the repository linked above.  
+You can download the Super.Human.Installer installer [here](https://superhumaninstaller.com/).  The application should guide you through the process of creating the VM.
+
+You should use Standalone or Additional Domino service (demo-tasks provisioner).  No additional roles are required besides Domino.  You should configure at least 8 GB of RAM (more if additional roles are added).
+
+Once you create the VM:
+- Make sure you add an entry to your hosts file for the Domino server.  Check the Welcome page to see the expected entry for this.
+- The base URL for the Domino server is:  `https://domino.%server%/`
+- The Vagrant Instance should be configured automatically in Moonshine > Settings > Vagrant if you restart Moonshine.  If you need to configure it manually, use:  `http://restapi.%server%:8080` for the Base URL
+
+##### Legacy:  DominoVagrant/demo
+
+1. Clone the [repository](https://github.com/DominoVagrant/demo)
 2. Follow the setup instructions in the README.  Note that you will need to separately download the Domino installers and create a Safe ID
 3. Open MoonshineDevelopment > Settings > Vagrant and add an entry in Linked Instances.  The default "Base URL" for this instance is http://127.0.0.1:8096
 
