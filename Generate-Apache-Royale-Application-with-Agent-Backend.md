@@ -19,7 +19,7 @@ You should use Standalone or Additional Domino service (demo-tasks provisioner).
 
 Once you create the VM:
 - Make sure you add an entry to your hosts file for the Domino server.  Check the Welcome page to see the expected entry for this.
-- The base URL for the Domino server is:  `https://domino.%server%/`
+- The base Domino URL (`%base_domino_url%` below) for the Domino server is:  `https://domino.%server%/`
 - The Vagrant Instance should be configured automatically in Moonshine > Settings > Vagrant if you restart Moonshine.  If you need to configure it manually, use:  `http://restapi.%server%:8080` for the Base URL
 
 ##### Legacy:  DominoVagrant/demo
@@ -29,6 +29,8 @@ Once you create the VM:
 3. Open MoonshineDevelopment > Settings > Vagrant and add an entry in Linked Instances.  The default "Base URL" for this instance is http://127.0.0.1:8096
 
 ![image](https://user-images.githubusercontent.com/24532731/205395605-6b5fdd7e-861c-46f8-84fa-e490a9aa10e8.png)
+
+The base Domino URL is `http://localhost:8080/`
 
 #### Notes Client Setup
 
@@ -76,13 +78,17 @@ PENDING:  The converter application is currently not publicly available.
 
 ### Building and Generating the application
 
-These steps can be used to convert a project created above to a Java REST API and an Apache Royale Interface
+Before generating the other projects, check that the Domino settings (Right-click > Settings > Domino) match the target Vagrant VM:
+- Target Server:  Use the server name selected for your Domino Vagrant instance
+- Target Database:  Change this as desired
+- Base Agent URL:  `%base_domino_url%/%database%`  (`https://domino.server-1.mydomain.com/MyApplication.nsf`)
 
-1. Select the project and Create the database with Project > Build on Vagrant
+1. Select the project and Create the database with Project > Build on Vagrant  (Note:  Currently bugged with Domino 12.0.2.  In the meantime you can build the database locally with Project > Build with Apache Maven)
 2. Deploy the database with Project > Deploy Domino Database
 3. Generate the Java REST Agents with Project > Generate Java Agents
-4. Deploy the agents to the deployed database by selecting the Java project and running Project > Run on Vagrant
+4. Deploy the agents to the deployed database by selecting the Java project and running Project > Run on Vagrant.  Note that you can fix the server or database name in `gradle.properties`
 5. Generate the Royale application.  Select the Form Builder project and run Project > Generate Apache Royale Application
 6. Build the Royale project with Project > Build
-7. Deploy the Royale project with Project > Deploy to Vagrant Server. The application should open automatically in a browser
+7. Deploy the Royale project with Project > Deploy to Vagrant Server. The application should open automatically in a browser.  Otherwise, you can open it at `%base_domino_url%/%project%/js-debug/index.html` (Example:  `https://domino.server-1.mydomain.com/MyApplication/js-debug/index.html`)
 8. (Optional) TODO:  Copy the generated Royale application into a combined Royale Application
+
