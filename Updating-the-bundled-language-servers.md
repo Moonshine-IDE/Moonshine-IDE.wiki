@@ -45,7 +45,7 @@ Moonshine IDE implements the [language server protocol](https://microsoft.github
 
 ## Java
 
-Copy _ide/MoonshineSharedCore/src/elements/jdt-language-server/plugins/moonshine-jdt_ somewhere temporarily.
+1. Copy _ide/MoonshineSharedCore/src/elements/jdt-language-server/plugins/moonshine-jdt.jar_ somewhere temporarily.
 
 1. Delete the contents of _ide/MoonshineSharedCore/src/elements/jdt-language-server_ to remove the old version of the language server.
 
